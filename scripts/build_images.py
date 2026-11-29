@@ -117,6 +117,7 @@ def build_hero() -> None:
 def build_project_cards() -> None:
     jobs = [
         ("lcpath", ROOT / "img" / "lcpath.jpg"),
+        ("roadmap", ROOT / "img" / "roadmap.jpg"),
     ]
     for slug, source in jobs:
         if not source.exists():

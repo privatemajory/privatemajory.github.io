@@ -2,16 +2,15 @@
 title: Least cost itinerary
 summary: A web app that estimates walking routes in rural Madagascar using elevation and surface roughness.
 status: Web application
-year: "2024"
+year: "2026"
 image_slug: lcpath
 image_alt: Map interface of the point-to-point walking route app
 app_url: https://apps.privatemajory.top/lcpath
 stack:
-  - Flask
-  - Leaflet.js
-  - Chart.js
+  - Python
+  - JavaScript
 order: 1
-permalink: /projects/walk-between-two-points/
+permalink: /projects/lcpath/
 ---
 
 The app estimates a walking route between two points in rural Madagascar, taking the terrain into account.
