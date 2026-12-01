@@ -2,7 +2,6 @@
 layout: page
 title: About
 permalink: /about/
-kicker: About
 summary: "Geographer and GIS specialist based in Madagascar."
 description: "Dolly Andriatsiferana is a geographer and GIS specialist working in Madagascar."
 experience_start_date: "2018-04-01"

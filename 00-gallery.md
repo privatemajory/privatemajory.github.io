@@ -2,7 +2,6 @@
 layout: gallery
 title: Maps
 permalink: /gallery/
-kicker: Gallery
-summary: "Maps and cartographic experiments, from relief studies to city maps and data stories."
+summary: "Cartographic and data visualization experiments."
 description: "Selected maps and cartographic experiments by Dolly Andriatsiferana: relief, cities, 3D terrain and data stories."
 ---

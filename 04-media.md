@@ -2,14 +2,12 @@
 layout: page
 title: Sound
 permalink: /media/
-kicker: Media
 summary: "Maps are not the only thing I make. Some ideas come out as sound instead."
 description: "Music by Dolly Andriatsiferana (Privatemajory), including the 2023 collection on SoundCloud."
 ---
 
 <div class="media-card">
   <div class="media-card__intro">
-    <p class="kicker">SoundCloud</p>
     <h2>2023</h2>
     <p>A collection of tracks made away from the map. Percussion, loops and a little bit of noise.</p>
     <p>
