@@ -1,12 +1,18 @@
 - slug: population
   label: Population
+  label_fr: Population
 - slug: education
   label: Education
+  label_fr: Éducation
 - slug: energy
   label: Energy
+  label_fr: Énergie
 - slug: transport
   label: Transport
+  label_fr: Transports
 - slug: hydrography
   label: Hydrography
+  label_fr: Hydrographie
 - slug: services
   label: Services
+  label_fr: Services

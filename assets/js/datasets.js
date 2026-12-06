@@ -2,6 +2,7 @@
   "use strict";
 
   var root = document.querySelector("[data-catalog]");
+  var isFrench = document.documentElement.lang === "fr";
 
   if (root) {
     var cards = Array.prototype.slice.call(root.querySelectorAll("[data-dataset]"));
@@ -92,10 +93,17 @@
       });
 
       if (count) {
-        count.textContent =
-          visible === total
-            ? total + (total === 1 ? " dataset" : " datasets")
-            : visible + " of " + total + " datasets";
+        if (isFrench) {
+          count.textContent =
+            visible === total
+              ? total + (total === 1 ? " dataset" : " datasets")
+              : visible + " sur " + total + " datasets";
+        } else {
+          count.textContent =
+            visible === total
+              ? total + (total === 1 ? " dataset" : " datasets")
+              : visible + " of " + total + " datasets";
+        }
       }
       if (empty) empty.hidden = visible !== 0;
       syncButtons();
@@ -153,7 +161,7 @@
     button.addEventListener("click", function () {
       var value = button.getAttribute("data-copy") || "";
       var done = function () {
-        button.textContent = "Copied";
+        button.textContent = isFrench ? "Copié" : "Copied";
         window.setTimeout(function () {
           button.textContent = original;
         }, 1600);

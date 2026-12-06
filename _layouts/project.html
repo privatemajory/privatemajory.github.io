@@ -1,11 +1,15 @@
 ---
 layout: default
 ---
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
+{%- assign projects_url = '/projects/' -%}
+{%- if locale == 'fr' -%}{%- assign projects_url = '/fr/projects/' -%}{%- endif -%}
 <article class="project-detail">
   <header class="project-detail__header">
     <div class="container">
       <p class="post-meta">
-        <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        <a href="{{ projects_url | relative_url }}">{{ t.projects_breadcrumb }}</a>
         <span class="sep"></span>
         <span>{{ page.status }}</span>
         <span class="sep"></span>
@@ -38,7 +42,7 @@ layout: default
 
       <aside class="project-detail__aside">
         <div class="project-aside">
-          <h2>Stack</h2>
+          <h2>{{ t.stack }}</h2>
           <ul>
             {%- for tech in page.stack -%}
               <li>{{ tech }}</li>
@@ -47,14 +51,14 @@ layout: default
         </div>
 
         <div class="project-aside">
-          <h2>Links</h2>
+          <h2>{{ t.links }}</h2>
           <div class="project-aside__links">
             <a class="button button--accent button--small" href="{{ page.app_url }}" target="_blank" rel="noopener">
-              Open app
+              {{ t.open_app }}
               {% include icon.html name="arrow-up-right" class="icon" %}
             </a>
-            <a class="button button--ghost button--small" href="{{ '/projects/' | relative_url }}" target="_blank" rel="noopener">
-              All apps
+            <a class="button button--ghost button--small" href="{{ projects_url | relative_url }}" target="_blank" rel="noopener">
+              {{ t.all_apps }}
               {% include icon.html name="external" class="icon" %}
             </a>
           </div>

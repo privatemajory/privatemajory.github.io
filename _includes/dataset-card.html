@@ -1,31 +1,42 @@
 {%- assign ds = include.dataset -%}
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
+{%- assign ds_title = ds.title -%}{%- assign ds_summary = ds.summary -%}{%- assign ds_theme = ds.theme_label -%}{%- assign ds_geometry = ds.geometry_label -%}
+{%- if locale == 'fr' -%}
+  {%- assign ds_title = ds.title_fr | default: ds.title -%}
+  {%- assign ds_summary = ds.summary_fr | default: ds.summary -%}
+  {%- assign ds_theme = ds.theme_label_fr | default: ds.theme_label -%}
+  {%- assign ds_geometry = ds.geometry_label_fr | default: ds.geometry_label -%}
+{%- endif -%}
 {%- assign level = include.level | default: 3 -%}
 {%- capture search_blob -%}
-{{ ds.title }} {{ ds.summary }} {{ ds.theme_label }} {{ ds.geometry_label }} {{ ds.author }} {{ ds.source }} {{ ds.license_short }} {{ ds.tags | join: ' ' }} {{ ds.fields | map: 'name' | join: ' ' }} {{ ds.fields | map: 'description' | join: ' ' }}
+{{ ds_title }} {{ ds_summary }} {{ ds_theme }} {{ ds_geometry }} {{ ds.author }} {{ ds.source }} {{ ds.license_short }} {{ ds.tags | join: ' ' }} {{ ds.fields | map: 'name' | join: ' ' }} {{ ds.fields | map: 'description' | join: ' ' }}
 {%- endcapture -%}
 <article class="dataset-card"
          data-dataset
          data-theme="{{ ds.theme }}"
          data-format="{{ ds.primary_format }}"
          data-language="{{ ds.language | slice: 0, 2 | upcase }}"
-         data-title="{{ ds.title | downcase | escape }}"
+         data-title="{{ ds_title | downcase | escape }}"
          data-records="{{ ds.records | default: 0 }}"
          data-date="{{ ds.date }}"
          data-search="{{ search_blob | downcase | strip | escape }}">
   <div class="dataset-card__top">
-    <span class="chip chip--accent">{{ ds.theme_label }}</span>
+    <span class="chip chip--accent">{{ ds_theme }}</span>
     <span class="dataset-card__size">{{ ds.primary_format }}</span>
   </div>
 
   <h{{ level }} class="dataset-card__title">
-    <a href="{{ ds.slug | prepend: '/datasets/' | append: '/' | relative_url }}">{{ ds.title | escape }}</a>
+    {%- assign detail_url = ds.slug | prepend: '/datasets/' | append: '/' -%}
+    {%- if locale == 'fr' -%}{%- assign detail_url = ds.slug | prepend: '/fr/datasets/' | append: '/' -%}{%- endif -%}
+    <a href="{{ detail_url | relative_url }}">{{ ds_title | escape }}</a>
   </h{{ level }}>
 
-  <p class="dataset-card__desc">{{ ds.summary }}</p>
+  <p class="dataset-card__desc">{{ ds_summary }}</p>
 
   <ul class="dataset-card__meta">
-    <li><strong>{{ ds.records | default: "n/a" }}</strong> records</li>
-    <li>{{ ds.geometry_label }}</li>
+    <li><strong>{{ ds.records | default: "n/a" }}</strong> {{ t.records }}</li>
+    <li>{{ ds_geometry }}</li>
     {%- if ds.crs_epsg -%}<li>EPSG:{{ ds.crs_epsg }}</li>{%- endif -%}
     <li>{{ ds.license_short }}</li>
   </ul>
@@ -33,12 +44,12 @@
   <div class="dataset-card__foot">
     <span class="dataset-card__size">{{ ds.zip_size }}</span>
     <div class="dataset-card__buttons">
-      <a class="button button--accent button--small" href="{{ ds.primary_path | relative_url }}" download aria-label="Download {{ ds.title | escape }} as {{ ds.primary_format }}">
+      <a class="button button--accent button--small" href="{{ ds.primary_path | relative_url }}" download aria-label="{{ t.download }} {{ ds_title | escape }} as {{ ds.primary_format }}">
         {{ ds.primary_format }}
         {% include icon.html name="download" class="icon" %}
       </a>
-      <a class="button button--ghost button--small" href="{{ ds.slug | prepend: '/datasets/' | append: '/' | relative_url }}">
-        Details
+      <a class="button button--ghost button--small" href="{{ detail_url | relative_url }}">
+        {{ t.details }}
       </a>
     </div>
   </div>

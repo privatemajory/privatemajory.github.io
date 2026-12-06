@@ -1,4 +1,6 @@
 <head>
+  {%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+  {%- assign translations = site.data.translations[locale] -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
@@ -20,6 +22,24 @@
   </script>
 
   {%- seo -%}
+
+  {%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+  {%- assign translation_key = page.translation_key -%}
+  {%- if translation_key -%}
+    {%- if locale == 'fr' -%}
+      {%- assign en_url = page.url | remove_first: '/fr' -%}
+      {%- if en_url == '' -%}{%- assign en_url = '/' -%}{%- endif -%}
+      <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+      <link rel="alternate" hreflang="fr" href="{{ page.url | absolute_url }}">
+      <link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+    {%- else -%}
+      {%- assign fr_url = '/fr/' -%}
+      {%- if page.url != '/' -%}{%- assign fr_url = page.url | prepend: '/fr' -%}{%- endif -%}
+      <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+      <link rel="alternate" hreflang="fr" href="{{ fr_url | absolute_url }}">
+      <link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
+    {%- endif -%}
+  {%- endif -%}
 
   <link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">

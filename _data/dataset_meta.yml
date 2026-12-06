@@ -10,6 +10,8 @@
   slug: boa-offices
   title: BOA offices in Madagascar
   summary: Every Bank of Africa branch in Madagascar, with address, phone number and e-mail.
+  title_fr: Agences BOA à Madagascar
+  summary_fr: Toutes les agences Bank of Africa à Madagascar, avec adresse, téléphone et e-mail.
   theme: services
   license: CC-BY-SA-4.0
   geometry: none
@@ -21,6 +23,8 @@
   slug: public-high-schools
   title: Public high schools in Madagascar
   summary: Public lycées across Madagascar, listed by district.
+  title_fr: Lycées publics de Madagascar
+  summary_fr: Lycées publics de Madagascar, classés par district.
   theme: education
   license: CC-BY-SA-4.0
   geometry: none
@@ -32,6 +36,8 @@
   slug: population-fokontany
   title: Population by fokontany
   summary: 2009 population, density and area for every fokontany in Madagascar, as polygons.
+  title_fr: Population par fokontany
+  summary_fr: Population, densité et superficie de 2009 pour chaque fokontany de Madagascar, sous forme de polygones.
   theme: population
   license: CC-BY-SA-4.0
   geometry: polygon
@@ -45,6 +51,8 @@
   slug: power-plants
   title: Power plants in Madagascar
   summary: Power plants with type, operator, installed capacity and coordinates.
+  title_fr: Centrales électriques à Madagascar
+  summary_fr: Centrales électriques avec type, exploitant, puissance installée et coordonnées.
   theme: energy
   license: CC-BY-SA-4.0
   geometry: point
@@ -56,6 +64,8 @@
   slug: road-profiles
   title: Profiles of the major national roads
   summary: Longitudinal profiles along the RN 2, RN 4, RN 6 and RN 7, with altitude, 2D/3D distance and slope.
+  title_fr: Profils des principales routes nationales
+  summary_fr: Profils longitudinaux des RN 2, RN 4, RN 6 et RN 7, avec altitude, distances 2D/3D et pente.
   theme: transport
   license: CC-BY-SA-4.0
   geometry: none
@@ -68,6 +78,8 @@
   slug: lakes
   title: Lakes in Madagascar
   summary: A non-exhaustive list of Madagascar's lakes with location, area and polygon geometry.
+  title_fr: Lacs de Madagascar
+  summary_fr: Liste non exhaustive des lacs de Madagascar avec localisation, superficie et géométrie polygonale.
   theme: hydrography
   license: ODbL-1.0
   geometry: polygon

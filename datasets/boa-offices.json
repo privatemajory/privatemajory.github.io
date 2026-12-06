@@ -2,10 +2,14 @@
   "slug": "boa-offices",
   "title": "BOA offices in Madagascar",
   "summary": "Every Bank of Africa branch in Madagascar, with address, phone number and e-mail.",
+  "title_fr": "Agences BOA à Madagascar",
+  "summary_fr": "Toutes les agences Bank of Africa à Madagascar, avec adresse, téléphone et e-mail.",
   "theme": "services",
   "theme_label": "Services",
+  "theme_label_fr": "Services",
   "geometry": "none",
   "geometry_label": "No geometry",
+  "geometry_label_fr": "Sans géométrie",
   "tags": [
     "banking",
     "points of interest"

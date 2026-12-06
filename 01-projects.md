@@ -2,6 +2,8 @@
 layout: page
 title: Projects
 permalink: /projects/
+lang: en
+translation_key: projects
 summary: "Small GIS tools thought for the malagasy context."
 description: "Web mapping tools by Dolly Andriatsiferana, including an app for estimating walking routes in rural Madagascar."
 ---

@@ -2,10 +2,14 @@
   "slug": "public-high-schools",
   "title": "Public high schools in Madagascar",
   "summary": "Public lycées across Madagascar, listed by district.",
+  "title_fr": "Lycées publics de Madagascar",
+  "summary_fr": "Lycées publics de Madagascar, classés par district.",
   "theme": "education",
   "theme_label": "Education",
+  "theme_label_fr": "Éducation",
   "geometry": "none",
   "geometry_label": "No geometry",
+  "geometry_label_fr": "Sans géométrie",
   "tags": [
     "schools",
     "education"

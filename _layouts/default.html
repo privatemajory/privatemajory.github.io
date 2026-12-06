@@ -2,7 +2,9 @@
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
   {%- include head.html -%}
   <body class="{% if page.body_class %}{{ page.body_class }}{% endif %}">
-    <a class="skip-link" href="#main">Skip to content</a>
+    {%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+    {%- assign t = site.data.translations[locale] -%}
+    <a class="skip-link" href="#main">{{ t.skip }}</a>
     {%- include header.html -%}
     {%- include nav-dialog.html -%}
     <main id="main" class="site-main">

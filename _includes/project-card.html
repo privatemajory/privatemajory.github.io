@@ -1,4 +1,6 @@
 {%- assign project = include.project -%}
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
 {%- assign level = include.level | default: 3 -%}
 <article class="project-card">
   <a class="project-card__media" href="{{ project.url | relative_url }}" tabindex="-1" aria-hidden="true">
@@ -30,11 +32,11 @@
     </ul>
     <div class="project-card__actions">
       <a class="button button--accent button--small" href="{{ project.app_url }}" target="_blank" rel="noopener">
-        Open app
+        {{ t.open_app }}
         {% include icon.html name="arrow-up-right" class="icon" %}
       </a>
       <a class="button button--ghost button--small" href="{{ project.url | relative_url }}">
-        Case study
+        {{ t.case_study }}
         {% include icon.html name="arrow-right" class="icon" %}
       </a>
     </div>

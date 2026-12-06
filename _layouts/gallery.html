@@ -1,6 +1,8 @@
 ---
 layout: default
 ---
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
 <header class="page-header">
   <div class="container">
     <div class="page-header__row">
@@ -11,14 +13,14 @@ layout: default
         {%- endif -%}
       </div>
       <div class="page-header__aside">
-        <span class="gallery-count" data-gallery-count>{{ site.data.maps | size }} maps</span>
+        <span class="gallery-count" data-gallery-count>{% if locale == 'fr' %}{{ site.data.maps | size }} cartes{% else %}{{ site.data.maps | size }} maps{% endif %}</span>
       </div>
     </div>
   </div>
 </header>
 
 <div class="filter-bar">
-  <div class="container filter-bar__inner" role="group" aria-label="Filter maps by category">
+  <div class="container filter-bar__inner" role="group" aria-label="{% if locale == 'fr' %}Filtrer les cartes par catégorie{% else %}Filter maps by category{% endif %}">
     {%- for category in site.data.map_categories -%}
       {%- if category.slug == "everything" -%}
         {%- assign count = site.data.maps | size -%}
@@ -26,7 +28,7 @@ layout: default
         {%- assign count = site.data.maps | where_exp: "map", "map.categories contains category.slug" | size -%}
       {%- endif -%}
       <button class="filter" type="button" data-filter="{{ category.slug }}" aria-pressed="{% if category.slug == 'everything' %}true{% else %}false{% endif %}">
-        {{ category.label }}<span>{{ count }}</span>
+        {% if locale == 'fr' %}{{ category.label_fr | default: category.label }}{% else %}{{ category.label }}{% endif %}<span>{{ count }}</span>
       </button>
     {%- endfor -%}
   </div>
@@ -39,7 +41,7 @@ layout: default
         {% include map-card.html map=map %}
       {%- endfor -%}
     </div>
-    <p class="gallery-empty" data-gallery-empty hidden>There are no maps in this category yet.</p>
+    <p class="gallery-empty" data-gallery-empty hidden>{{ t.no_maps }}</p>
   </div>
 </section>
 

@@ -1,12 +1,18 @@
 - slug: everything
   label: Everything
+  label_fr: Tout
 - slug: madagascar
   label: Madagascar
+  label_fr: Madagascar
 - slug: 3d
   label: 3D
+  label_fr: 3D
 - slug: cities
   label: Cities
+  label_fr: Villes
 - slug: world
   label: World
+  label_fr: Monde
 - slug: data
   label: Data
+  label_fr: Données

@@ -7,6 +7,7 @@ full field schema. This script reads that, normalises the archives, and emits:
 
   _data/datasets.yml              catalog consumed by every page
   _datasets/<slug>.md             one stub page per dataset
+  _datasets_fr/<slug>.md          French stub page per dataset
   datasets/<file>.csv             raw CSV alongside each ZIP
   datasets/catalog.json           machine-readable catalog
   datasets/catalog.csv            flat catalog
@@ -39,6 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATASETS = ROOT / "datasets"
 DATA = ROOT / "_data"
 COLLECTION = ROOT / "_datasets"
+COLLECTION_FR = ROOT / "_datasets_fr"
 
 OUTLINE = DATA / "madagascar_outline.yml"
 VIEWBOX = (535.0, 1000.0)
@@ -389,6 +391,7 @@ def main() -> None:
 
     catalog = []
     COLLECTION.mkdir(exist_ok=True)
+    COLLECTION_FR.mkdir(exist_ok=True)
 
     for zip_path in sorted(DATASETS.glob("*.zip")):
         entry = curated.get(zip_path.name)
@@ -563,10 +566,14 @@ def main() -> None:
             "slug": entry["slug"],
             "title": entry["title"],
             "summary": entry["summary"],
+            "title_fr": entry.get("title_fr", entry["title"]),
+            "summary_fr": entry.get("summary_fr", entry["summary"]),
             "theme": entry["theme"],
             "theme_label": themes.get(entry["theme"], entry["theme"].title()),
+            "theme_label_fr": next((theme["label_fr"] for theme in yaml.safe_load((DATA / "dataset_themes.yml").read_text(encoding="utf-8")) if theme["slug"] == entry["theme"]), themes.get(entry["theme"], entry["theme"].title())),
             "geometry": entry["geometry"],
             "geometry_label": {"point": "Points", "polygon": "Polygons", "none": "No geometry"}.get(entry["geometry"], entry["geometry"]),
+            "geometry_label_fr": {"point": "Points", "polygon": "Polygones", "none": "Sans géométrie"}.get(entry["geometry"], entry["geometry"]),
             "tags": entry.get("tags", []),
             "license": entry["license"],
             "license_short": licence.get("short", entry["license"]),
@@ -600,6 +607,9 @@ def main() -> None:
         catalog.append(dataset)
 
         (COLLECTION / f"{entry['slug']}.md").write_text(
+            f"---\nslug: {entry['slug']}\n---\n", encoding="utf-8"
+        )
+        (COLLECTION_FR / f"{entry['slug']}.md").write_text(
             f"---\nslug: {entry['slug']}\n---\n", encoding="utf-8"
         )
         (DATASETS / f"{entry['slug']}.json").write_text(

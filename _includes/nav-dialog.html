@@ -1,12 +1,21 @@
-<dialog id="mobile-nav" class="nav-dialog" aria-label="Menu">
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign translations = site.data.translations[locale] -%}
+{%- assign language_url = '/fr/' -%}
+{%- if locale == 'fr' -%}
+  {%- assign language_url = page.url | remove_first: '/fr' -%}
+  {%- if language_url == '' -%}{%- assign language_url = '/' -%}{%- endif -%}
+{%- elsif page.translation_key and page.translation_key != 'home' -%}
+  {%- assign language_url = page.url | prepend: '/fr' -%}
+{%- endif -%}
+<dialog id="mobile-nav" class="nav-dialog" aria-label="{{ translations.menu }}">
   <div class="nav-dialog__head">
-    <p class="nav-dialog__label">Menu</p>
-    <button class="icon-button" type="button" data-nav-close aria-label="Close menu">
+    <p class="nav-dialog__label">{{ translations.menu }}</p>
+    <button class="icon-button" type="button" data-nav-close aria-label="{{ translations.close_menu }}">
       {% include icon.html name="close" class="icon" %}
     </button>
   </div>
 
-  <nav aria-label="Primary mobile">
+  <nav aria-label="{{ translations.primary_nav }}">
     <ul>
       {%- for item in site.data.navigation -%}
         {%- assign is_active = false -%}
@@ -17,8 +26,10 @@
           {%- assign is_active = true -%}
         {%- endif -%}
         <li>
-          <a href="{{ item.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
-            <span>{{ item.title }}</span>
+          {%- assign item_url = item.url -%}
+          {%- if locale == 'fr' -%}{%- assign item_url = item.url | prepend: '/fr' -%}{%- endif -%}
+          <a href="{{ item_url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>
+            <span>{% if locale == 'fr' %}{{ translations[item.translation_key] }}{% else %}{{ item.title }}{% endif %}</span>
             {% include icon.html name="arrow-right" class="icon icon--small" %}
           </a>
         </li>
@@ -30,7 +41,14 @@
     <button class="theme-switch" type="button" data-theme-toggle>
       {% include icon.html name="sun" class="icon theme-icon theme-icon--light" %}
       {% include icon.html name="moon" class="icon theme-icon theme-icon--dark" %}
-      <span class="theme-switch__label">Switch theme</span>
+      <span class="theme-switch__label">{{ translations.switch_theme }}</span>
     </button>
+    <a class="icon-button language-switch" href="{{ language_url | relative_url }}" hreflang="{% if locale == 'fr' %}en{% else %}fr{% endif %}" aria-label="{% if locale == 'fr' %}Switch to English{% else %}Passer au français{% endif %}" title="{% if locale == 'fr' %}Switch to English{% else %}Passer au français{% endif %}">
+      {%- if locale == 'fr' -%}
+        <span class="language-switch__code" aria-hidden="true">en</span>
+      {%- else -%}
+        <span class="language-switch__code" aria-hidden="true">fr</span>
+      {%- endif -%}
+    </a>
   </div>
 </dialog>

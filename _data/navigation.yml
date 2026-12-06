@@ -1,12 +1,18 @@
 - title: Maps
   url: /gallery/
+  translation_key: maps
 - title: Projects
   url: /projects/
+  translation_key: projects
 - title: Datasets
   url: /datasets/
+  translation_key: datasets
 - title: Blog
   url: /blog/
+  translation_key: blog
 - title: Media
   url: /media/
+  translation_key: media
 - title: About
   url: /about/
+  translation_key: about

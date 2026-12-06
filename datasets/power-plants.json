@@ -2,10 +2,14 @@
   "slug": "power-plants",
   "title": "Power plants in Madagascar",
   "summary": "Power plants with type, operator, installed capacity and coordinates.",
+  "title_fr": "Centrales électriques à Madagascar",
+  "summary_fr": "Centrales électriques avec type, exploitant, puissance installée et coordonnées.",
   "theme": "energy",
   "theme_label": "Energy",
+  "theme_label_fr": "Énergie",
   "geometry": "point",
   "geometry_label": "Points",
+  "geometry_label_fr": "Points",
   "tags": [
     "electricity",
     "infrastructure"

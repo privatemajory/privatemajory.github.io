@@ -5,6 +5,7 @@
   var filters = document.querySelectorAll("[data-filter]");
   var count = document.querySelector("[data-gallery-count]");
   var empty = document.querySelector("[data-gallery-empty]");
+  var isFrench = document.documentElement.lang === "fr";
 
   function visibleCards() {
     return Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]")).filter(function (card) {
@@ -17,7 +18,9 @@
     var total = gallery.querySelectorAll("[data-lightbox]").length;
     var visible = visibleCards().length;
     if (count) {
-      count.textContent = visible === total ? total + " maps" : visible + " of " + total + " maps";
+      count.textContent = isFrench
+        ? (visible === total ? total + " cartes" : visible + " sur " + total + " cartes")
+        : (visible === total ? total + " maps" : visible + " of " + total + " maps");
     }
     if (empty) {
       empty.hidden = visible !== 0;

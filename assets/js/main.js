@@ -22,9 +22,11 @@
 
   function updateThemeToggles() {
     var next = currentTheme() === "dark" ? "light" : "dark";
+    var isFrench = document.documentElement.lang === "fr";
     themeToggles.forEach(function (toggle) {
-      toggle.setAttribute("aria-label", "Switch to " + next + " theme");
-      toggle.setAttribute("title", "Switch to " + next + " theme");
+      var label = isFrench ? "Passer au thème " + (next === "dark" ? "sombre" : "clair") : "Switch to " + next + " theme";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
       var label = toggle.querySelector(".theme-switch__label");
       if (label) {
         label.textContent = "Switch to " + next + " theme";

@@ -39,9 +39,15 @@ collections:
   projects:
     output: true
     permalink: /projects/:slug/
+  projects_fr:
+    output: true
+    permalink: /fr/projects/:slug/
   datasets:
     output: true
     permalink: /datasets/:slug/
+  datasets_fr:
+    output: true
+    permalink: /fr/datasets/:slug/
 
 defaults:
   - scope:
@@ -58,11 +64,27 @@ defaults:
       type: projects
     values:
       layout: project
+      lang: en
+  - scope:
+      path: ""
+      type: projects_fr
+    values:
+      layout: project
+      lang: fr
+      translation_key: projects
   - scope:
       path: ""
       type: datasets
     values:
       layout: dataset
+      lang: en
+  - scope:
+      path: ""
+      type: datasets_fr
+    values:
+      layout: dataset
+      lang: fr
+      translation_key: datasets
 
 kramdown:
   input: GFM

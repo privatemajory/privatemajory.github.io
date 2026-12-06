@@ -5,6 +5,18 @@ body_class: home
 
 {%- assign featured_maps = site.data.maps | where: "featured", true -%}
 {%- assign hero_size = site.data.map_sizes.itasy -%}
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
+{%- assign gallery_url = '/gallery/' -%}
+{%- assign projects_url = '/projects/' -%}
+{%- assign blog_url = '/blog/' -%}
+{%- assign datasets_url = '/datasets/' -%}
+{%- if locale == 'fr' -%}
+  {%- assign gallery_url = '/fr/gallery/' -%}
+  {%- assign projects_url = '/fr/projects/' -%}
+  {%- assign blog_url = '/fr/blog/' -%}
+  {%- assign datasets_url = '/fr/datasets/' -%}
+{%- endif -%}
 
 <section class="hero">
   <div class="hero__content">
@@ -12,13 +24,14 @@ body_class: home
       <span>Dolly</span>
       <span>Andriatsiferana</span>
     </h1>
-    <p class="hero__intro">I use geographic data to make maps and small web apps, mostly about Madagascar.</p>
+    <p class="hero__intro">{% if locale == 'fr' %}J’utilise les données géographiques pour réaliser des cartes et petites applications web, principalement sur Madagascar.{% else %}I use geographic data to make maps and small web apps, mostly about Madagascar.{% endif %}</p>
     <div class="hero__actions">
-      <a class="button button--accent" href="{{ '/gallery/' | relative_url }}">
-        View maps
+      <a class="button button--accent" href="{{ gallery_url | relative_url }}">
+        {{ t.view_maps }}
         {% include icon.html name="arrow-right" class="icon" %}
       </a>
-      <a class="button button--ghost" href="{{ '/about/' | relative_url }}">About me</a>
+      {%- assign about_url = '/about/' -%}{%- if locale == 'fr' -%}{%- assign about_url = '/fr/about/' -%}{%- endif -%}
+      <a class="button button--ghost" href="{{ about_url | relative_url }}">{{ t.about_me }}</a>
     </div>
   </div>
 
@@ -34,7 +47,7 @@ body_class: home
            fetchpriority="high"
            decoding="async">
     </picture>
-    <a class="hero__caption" href="{{ '/gallery/#itasy' | relative_url }}">
+    <a class="hero__caption" href="{{ gallery_url | append: '#itasy' | relative_url }}">
       Lake Itasy · 3D relief
       {% include icon.html name="arrow-up-right" class="icon icon--small" %}
     </a>
@@ -45,28 +58,28 @@ body_class: home
   <div class="container stats__inner">
     <div class="stat">
       <strong>{{ site.data.maps | size }}</strong>
-      <span>Maps</span>
+      <span>{{ t.maps }}</span>
     </div>
     <div class="stat">
       <strong>{{ site.data.datasets | size }}</strong>
-      <span>Datasets</span>
+      <span>{{ t.datasets }}</span>
     </div>
     <div class="stat">
       <strong>{{ site.projects | size }}</strong>
-      <span>Web apps</span>
+      <span>{% if locale == 'fr' %}Applications{% else %}Web apps{% endif %}</span>
     </div>
     <div class="stat">
       <strong>{{ site.posts | size }}</strong>
-      <span>Posts</span>
+      <span>{% if locale == 'fr' %}Articles{% else %}Posts{% endif %}</span>
     </div>
   </div>
 </section>
 
 <section class="home-intro">
   <div class="container home-intro__grid" data-reveal>
-    <h2>I start with the place.</h2>
+    <h2>{% if locale == 'fr' %}Je pars du territoire.{% else %}I start with the place.{% endif %}</h2>
     <div>
-      <p>I have expertise in working with terrain, accessibility and location intelligence. I turn data into meaningful maps, visualizations or web applications to help answer specific geography-related questions.</p>
+      <p>{% if locale == 'fr' %}Je travaille avec le terrain, l’accès aux services et l’intelligence territoriale. Je transforme les données en cartes, visualisations ou applications web explicites pour répondre à des questions géographiques précises.{% else %}I have expertise in working with terrain, accessibility and location intelligence. I turn data into meaningful maps, visualizations or web applications to help answer specific geography-related questions.{% endif %}</p>
     </div>
   </div>
 </section>
@@ -75,11 +88,11 @@ body_class: home
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <h2>Curated maps</h2>
+        <h2>{{ t.curated_maps }}</h2>
       </div>
       <div class="section-head__aside">
-        <a class="link-arrow" href="{{ '/gallery/' | relative_url }}">
-          All {{ site.data.maps | size }} maps
+        <a class="link-arrow" href="{{ gallery_url | relative_url }}">
+          {% if locale == 'fr' %}Toutes les {{ site.data.maps | size }} cartes{% else %}All {{ site.data.maps | size }} maps{% endif %}
           {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
@@ -97,18 +110,18 @@ body_class: home
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <h2>Tools that solve problems</h2>
+        <h2>{{ t.tools }}</h2>
       </div>
       <div class="section-head__aside">
-        <a class="link-arrow" href="{{ '/projects/' | relative_url }}" target="_blank" rel="noopener">
-          All apps
+        <a class="link-arrow" href="{{ projects_url | relative_url }}" target="_blank" rel="noopener">
+          {{ t.all_apps }}
           {% include icon.html name="arrow-up-right" class="icon" %}
         </a>
       </div>
     </div>
 
     <div class="project-grid" data-reveal>
-      {%- assign projects = site.projects | sort: "order" -%}
+      {%- if locale == 'fr' -%}{%- assign projects = site.projects_fr | sort: "order" -%}{%- else -%}{%- assign projects = site.projects | sort: "order" -%}{%- endif -%}
       {%- for project in projects -%}
         {% include project-card.html project=project %}
       {%- endfor -%}
@@ -120,11 +133,11 @@ body_class: home
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <h2>Recent posts</h2>
+        <h2>{{ t.recent_posts }}</h2>
       </div>
       <div class="section-head__aside">
-        <a class="link-arrow" href="{{ '/blog/' | relative_url }}">
-          All posts
+        <a class="link-arrow" href="{{ blog_url | relative_url }}">
+          {{ t.all_posts }}
           {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
@@ -148,12 +161,12 @@ body_class: home
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
-        <h2>Free to use datasets</h2>
-        <p class="home-datasets__summary">Population, schools, power plants, roads, lakes and more. Each dataset is free to download; its licence explains how you can reuse it.</p>
+        <h2>{{ t.free_datasets }}</h2>
+        <p class="home-datasets__summary">{% if locale == 'fr' %}Population, établissements scolaires, centrales électriques, routes, lacs et autres données. Chaque jeu est téléchargeable gratuitement; sa licence précise les conditions de réutilisation.{% else %}Population, schools, power plants, roads, lakes and more. Each dataset is free to download; its licence explains how you can reuse it.{% endif %}</p>
       </div>
       <div class="section-head__aside">
-        <a class="link-arrow" href="{{ '/datasets/' | relative_url }}">
-          Browse all datasets
+        <a class="link-arrow" href="{{ datasets_url | relative_url }}">
+          {{ t.all_datasets }}
           {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
@@ -169,12 +182,12 @@ body_class: home
 <section class="contact">
   <div class="container contact__grid" data-reveal>
     <div>
-      <h2>Get in touch.</h2>
+      <h2>{{ t.get_in_touch }}</h2>
     </div>
     <div class="contact__aside">
-      <p>For a map, GIS help or a small web tool, send me a message.</p>
+      <p>{% if locale == 'fr' %}Pour une carte, une aide SIG ou une petite application web, écrivez-moi.{% else %}For a map, GIS help or a small web tool, send me a message.{% endif %}</p>
       <a class="button button--accent" href="mailto:{{ site.email }}">
-        Email me
+        {{ t.email_me }}
         {% include icon.html name="mail" class="icon" %}
       </a>
     </div>

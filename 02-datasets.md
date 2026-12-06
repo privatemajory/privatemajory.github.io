@@ -2,6 +2,8 @@
 layout: page
 title: Datasets
 permalink: /datasets/
+lang: en
+translation_key: datasets
 summary: "Free geospatial datasets for Madagascar, packaged for reuse."
 description: "Free datasets about Madagascar: population, schools, power plants, lakes, roads and Bank of Africa offices. CSV and shapefile, with field schemas and previews."
 ---

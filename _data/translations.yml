@@ -1,0 +1,149 @@
+en:
+  skip: Skip to content
+  menu: Menu
+  close_menu: Close menu
+  primary_nav: Primary
+  footer_nav: Footer
+  switch_theme: Switch theme
+  switch_language: Français
+  explore: Explore
+  elsewhere: Elsewhere
+  built_with: Built with
+  open_data: open data
+  maps: Maps
+  projects: Projects
+  datasets: Datasets
+  blog: Blog
+  media: Media
+  about: About
+  view_maps: View maps
+  about_me: About me
+  all_maps: All
+  all_apps: All apps
+  all_posts: All posts
+  all_datasets: Browse all datasets
+  recent_posts: Recent posts
+  curated_maps: Curated maps
+  tools: Tools that solve problems
+  free_datasets: Free to use datasets
+  get_in_touch: Get in touch
+  email_me: Email me
+  case_study: Case study
+  open_app: Open app
+  details: Details
+  search_datasets: Search datasets
+  sort: Sort
+  theme: Theme
+  format: Format
+  any_format: Any format
+  records: Records
+  geometry: Geometry
+  first_published: First published
+  licence: Licence
+  download: Download
+  archive: archive
+  files: Files
+  coverage: Coverage
+  preview: Preview
+  fields: Fields
+  original_description: Original description
+  about_data: About this data
+  author: Author
+  language: Language
+  coordinate_system: Coordinate system
+  source: Source
+  cite: Cite this
+  copy_citation: Copy citation
+  copied: Copied
+  all: All
+  no_datasets: No datasets match these filters
+  reset_filters: Reset filters
+  no_maps: There are no maps in this category yet
+  min_read: min read
+  on_page: On this page
+  all_posts_back: All posts
+  stack: Stack
+  links: Links
+  projects_breadcrumb: Projects
+  web_app: Web application
+  no_posts: No posts yet
+  latest: Latest
+  read_post: Read the post
+  subscribe: Subscribe via RSS
+  blog_language_note: These posts are currently available in English.
+  dataset_could_not_be_found: This dataset could not be found.
+
+fr:
+  skip: Aller au contenu
+  menu: Menu
+  close_menu: Fermer le menu
+  primary_nav: Navigation principale
+  footer_nav: Pied de page
+  switch_theme: Changer de thème
+  switch_language: English
+  explore: Explorer
+  elsewhere: Autres liens
+  built_with: Conçu avec
+  open_data: données ouvertes
+  maps: Cartes
+  projects: Projets
+  datasets: Datasets
+  blog: Blog
+  media: Médias
+  about: À propos
+  view_maps: Voir les cartes
+  about_me: À propos
+  all_maps: Toutes les cartes
+  all_apps: Toutes les applications
+  all_posts: Tous les articles
+  all_datasets: Parcourir tous les datasets
+  recent_posts: Articles récents
+  curated_maps: Cartes sélectionnées
+  tools: Des outils qui résolvent des problèmes
+  free_datasets: Datasets gratuits
+  get_in_touch: Contact
+  email_me: M’écrire
+  case_study: Étude de cas
+  open_app: Ouvrir l’application
+  details: Détails
+  search_datasets: Rechercher des datasets
+  sort: Trier
+  theme: Thème
+  format: Format
+  any_format: Tous les formats
+  records: Enregistrements
+  geometry: Géométrie
+  first_published: Première publication
+  licence: Licence
+  download: Télécharger
+  archive: archive
+  files: Fichiers
+  coverage: Couverture
+  preview: Aperçu
+  fields: Champs
+  original_description: Description originale
+  about_data: À propos de ces données
+  author: Auteur
+  language: Langue
+  coordinate_system: Système de coordonnées
+  source: Source
+  cite: Citation
+  copy_citation: Copier la citation
+  copied: Copié
+  all: Tout
+  no_datasets: Aucun dataset ne correspond à ces filtres
+  reset_filters: Réinitialiser les filtres
+  no_maps: Aucune carte ne se trouve dans cette catégorie.
+  min_read: min de lecture
+  on_page: Sur cette page
+  all_posts_back: Tous les articles
+  stack: Technologies
+  links: Liens
+  projects_breadcrumb: Projets
+  web_app: Application web
+  no_posts: Aucun article pour le moment
+  latest: Dernier
+  read_post: Lire l’article
+  subscribe: S’abonner au flux RSS
+  blog_language_note: Ces articles sont actuellement disponibles en anglais.
+  dataset_could_not_be_found: Ce dataset est introuvable.
