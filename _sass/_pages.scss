@@ -505,7 +505,8 @@
   position: sticky;
   top: calc(var(--header-h) + 2rem);
   padding-top: 1rem;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--line);
+  background: var(--paper);
 }
 
 .project-aside h2 {
