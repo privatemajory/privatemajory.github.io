@@ -47,10 +47,7 @@
   color: var(--ink);
 }
 
-.brand-mark { width: 2.5rem; height: 2.5rem; flex: none; }
-.brand-mark .lake { fill: var(--accent); }
-.brand:hover .brand-mark .frame { fill: var(--accent); stroke: var(--accent); }
-.brand:hover .brand-mark .lake { fill: var(--on-accent); }
+.brand-mark { display: block; width: 2.5rem; height: 2.5rem; flex: none; }
 
 .brand-text {
   display: flex;

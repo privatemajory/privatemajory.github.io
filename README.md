@@ -92,7 +92,7 @@ would need a GIS stack, but nothing at build time does.
 
 ```
 _layouts/        default, home, page, post, project, gallery, dataset
-_includes/       head, header, footer, nav-dialog, icon, brand-mark.html, map-card, project-card, dataset-table, lightbox
+_includes/       head, header, footer, nav-dialog, icon, map-card, project-card, dataset-table, lightbox
 _sass/           _fonts, _tokens, _base, _layout, _components, _pages
 assets/css/      main.scss (entry point)
 assets/js/       main.js (nav, theme, TOC, copy citation), gallery.js (filters, lightbox)

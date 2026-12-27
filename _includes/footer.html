@@ -6,7 +6,7 @@
       {%- assign brand_url = '/' -%}
       {%- if locale == 'fr' -%}{%- assign brand_url = '/fr/' -%}{%- endif -%}
       <a class="brand brand--footer" href="{{ brand_url | relative_url }}">
-        {% include brand-mark.html %}
+        <img class="brand-mark" src="{{ '/assets/icons/brand-mark.svg' | relative_url }}" alt="" width="40" height="40">
         <span class="brand-text">
           <strong>Dolly Andriatsiferana</strong>
           <small>{% if locale == 'fr' %}Cartographie &amp; SIG{% else %}Cartography &amp; GIS{% endif %}</small>
