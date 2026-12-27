@@ -1,8 +1,12 @@
 - title: X
+  icon: x
   url: https://x.com/privatemajory
 - title: Reddit
+  icon: reddit
   url: https://www.reddit.com/user/privatemajory/
 - title: LinkedIn
+  icon: linkedin
   url: https://www.linkedin.com/in/dolly-andriatsiferana/
 - title: OpenStreetMap
+  icon: openstreetmap
   url: https://www.openstreetmap.org/user/Privatemajory

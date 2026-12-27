@@ -12,15 +12,19 @@
           <small>{% if locale == 'fr' %}Cartographie &amp; SIG{% else %}Cartography &amp; GIS{% endif %}</small>
         </span>
       </a>
-      <p class="footer-email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
 
     <div class="footer-social">
       <ul>
+        <li>
+          <a href="mailto:{{ site.email }}" aria-label="{{ translations.email_me }}" title="{{ translations.email_me }}">
+            {% include social-icon.html name="email" %}
+          </a>
+        </li>
         {%- for link in site.data.social -%}
           <li>
-            <a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="me noopener"{% endunless %}>
-              {{ link.title }}
+            <a href="{{ link.url }}" target="_blank" rel="me noopener" aria-label="{{ link.title }}" title="{{ link.title }}">
+              {% include social-icon.html name=link.icon %}
             </a>
           </li>
         {%- endfor -%}

@@ -363,34 +363,16 @@ body[data-nav-open="true"] {
 .footer-grid {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1.5rem clamp(2rem, 5vw, 4rem);
+  gap: 1.25rem clamp(2rem, 5vw, 4rem);
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.brand--footer {
-  margin-bottom: 0.9rem;
-}
-
-.footer-email {
-  margin: 0;
-  color: var(--ink-2);
-  font-size: 0.86rem;
-}
-
-.footer-email a {
-  color: var(--ink-2);
-}
-
-.footer-email a:hover {
-  color: var(--accent);
 }
 
 .footer-social ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 1.25rem;
+  gap: 0.4rem;
   list-style: none;
 }
 
@@ -399,12 +381,26 @@ body[data-nav-open="true"] {
 }
 
 .footer-social a {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   color: var(--ink-2);
-  font-size: 0.86rem;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
 .footer-social a:hover {
+  border-color: var(--accent);
+  background: var(--accent-tint);
   color: var(--accent);
+}
+
+.social-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
 }
 
 .footer-bottom {
