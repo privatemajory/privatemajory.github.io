@@ -219,3 +219,24 @@ ljubljana:
   - 640
   - 1200
   - 1920
+pangalanes:
+  width: 1771
+  height: 1771
+  widths:
+  - 640
+  - 1200
+  - 1771
+asia-relief:
+  width: 1920
+  height: 2560
+  widths:
+  - 640
+  - 1200
+  - 1920
+madagascar-aridity-index:
+  width: 1920
+  height: 1920
+  widths:
+  - 640
+  - 1200
+  - 1920

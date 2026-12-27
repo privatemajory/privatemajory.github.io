@@ -164,3 +164,18 @@
   note: Slovenia
   categories: [cities, world, 3d]
   featured: true
+- slug: pangalanes
+  image: 2023-11-07_inkscape_pangalanes.jpg
+  title: Pangalanes Canal
+  note: Madagascar
+  categories: [madagascar]
+- slug: asia-relief
+  image: 2023-11-05_b3d_asia-relief.jpg
+  title: Asia exaggerated relief
+  note: Relief map
+  categories: [world, 3d]
+- slug: madagascar-aridity-index
+  image: 2023-11-18_qgis_mdg-ai.jpg
+  title: Madagascar aridity index
+  note: Madagascar
+  categories: [madagascar, data]
