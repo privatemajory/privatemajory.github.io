@@ -95,7 +95,7 @@ One entry per archive. All paths relative to the repository root.
 | `license` | yes | Must exist in `_data/licenses.yml` |
 | `geometry` | yes | `point`, `polygon` or `none` |
 | `source` | no | Provenance line, e.g. `INSTAT, 2009` |
-| `tags` | no | Extra search keywords |
+| `tags` | no | Extra keywords for the catalog metadata |
 
 ```yaml
 - file: mg_sante_v1.zip
@@ -119,8 +119,8 @@ A `file` with no matching entry is **skipped** with
 ## Themes and licences
 
 **Themes** live in `_data/dataset_themes.yml`. A dataset whose theme is not
-registered still appears in the catalog and in search, but gets **no facet
-button**, so it is only reachable via "All".
+registered still appears in the catalog, but its theme label falls back to the
+title-cased slug.
 
 ```yaml
 - slug: health
@@ -203,10 +203,7 @@ python scripts/check_links.py     # every internal link resolves in _site
 
 Then check that:
 
-- the dataset appears at `/datasets/`,
-- its facet button shows the right count,
-- searching for a **field name** finds it (the quickest proof that
-  `metadata.txt` parsed),
+- the dataset appears in the table at `/datasets/`,
 - `/datasets/<slug>/` renders the schema, preview and licence,
 - `datasets/<slug>.json` is valid JSON.
 
@@ -215,7 +212,7 @@ Then check that:
 | Symptom | Cause |
 | --- | --- |
 | `skip …zip: no entry in _data/dataset_meta.yml` | `file:` doesn't match the ZIP name |
-| No facet button for a dataset | Theme missing from `_data/dataset_themes.yml` |
+| Theme label shows the raw slug | Theme missing from `_data/dataset_themes.yml` |
 | Author shows "Not stated" | `Auteur:`/`Author:` missing or misspelled in `metadata.txt` |
 | Field descriptions blank | Field name doesn't line up with the column (see above) |
 | No mini-map | Geometry is `none`, or the coordinate columns aren't named exactly |

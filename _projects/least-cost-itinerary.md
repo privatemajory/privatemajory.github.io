@@ -1,6 +1,6 @@
 ---
 title: Least cost itinerary
-summary: A web app that estimates walking routes in rural Madagascar using elevation and surface roughness.
+summary: Quickest routes on foot or by motorbike between villages in rural Madagascar.
 status: Web application
 year: "2026"
 image_slug: lcpath
@@ -13,23 +13,21 @@ order: 1
 permalink: /projects/lcpath/
 ---
 
-The app estimates a walking route between two points in rural Madagascar, taking the terrain into account.
-
-Rather than treating every kilometre as the same, it uses elevation and ground roughness to estimate a least-cost route. The map shows the route, and a profile chart shows its distance and elevation.
+The app estimates the quickest route between two villages in rural Madagascar, taking slope and ground roughness into account.
 
 ## What it does
 
-- Pick a start and end point directly on the map.
-- Estimate the fastest walking route across the terrain.
-- Read the distance and elevation profile for the chosen path.
-- Compare how the route changes when the endpoints move.
+- Choose a start and destination by district, commune and village.
+- Switch between the dry and rainy seasons.
+- Walk, or combine walking and motorbike, with adjustable speeds.
+- See distance, travel time, each stage and the water crossings.
+- Read the altitude, slope and speed profiles.
+- Draw isochrones, process trips in bulk and download results.
+
+## One trip
+
+Maromandia (Ankarimbelo commune) to Ifanirea, Ikongo district, dry season: 30.2 km in 3 h 54. That is 5.4 km on foot and 24.8 km by motorbike, with 8 water crossings.
 
 ## How it works
 
-The route is calculated over a terrain model that accounts for slope and ground roughness. Leaflet displays the map, a Flask app calculates the route, and Chart.js draws the profile.
-
-The app is intended for rural Madagascar, where steep slopes and uneven ground affect travel time.
-
-## Try it
-
-Try the app at [apps.privatemajory.top/lcpath](https://apps.privatemajory.top/lcpath).
+The route is calculated over a terrain model that accounts for slope and ground roughness. A Flask app calculates the route, Leaflet displays the map and Chart.js draws the profiles.

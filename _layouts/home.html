@@ -7,6 +7,11 @@ body_class: home
 {%- assign hero_size = site.data.map_sizes.itasy -%}
 {%- assign locale = page.lang | default: site.lang | default: 'en' -%}
 {%- assign t = site.data.translations[locale] -%}
+{%- assign experience_years = site.time | date: "%Y" | plus: 0 | minus: 2018 -%}
+{%- assign current_month_day = site.time | date: "%m%d" | plus: 0 -%}
+{%- if current_month_day < 401 -%}
+  {%- assign experience_years = experience_years | minus: 1 -%}
+{%- endif -%}
 {%- assign gallery_url = '/gallery/' -%}
 {%- assign projects_url = '/projects/' -%}
 {%- assign blog_url = '/blog/' -%}
@@ -27,8 +32,7 @@ body_class: home
     <p class="hero__intro">{% if locale == 'fr' %}J’utilise les données géographiques pour réaliser des cartes et petites applications web, principalement sur Madagascar.{% else %}I use geographic data to make maps and small web apps, mostly about Madagascar.{% endif %}</p>
     <div class="hero__actions">
       <a class="button button--accent" href="{{ gallery_url | relative_url }}">
-        {{ t.view_maps }}
-        {% include icon.html name="arrow-right" class="icon" %}
+        {{ t.view_maps | replace: "__N__", site.data.maps.size }}
       </a>
       {%- assign about_url = '/about/' -%}{%- if locale == 'fr' -%}{%- assign about_url = '/fr/about/' -%}{%- endif -%}
       <a class="button button--ghost" href="{{ about_url | relative_url }}">{{ t.about_me }}</a>
@@ -49,56 +53,30 @@ body_class: home
     </picture>
     <a class="hero__caption" href="{{ gallery_url | append: '#itasy' | relative_url }}">
       Lake Itasy · 3D relief
-      {% include icon.html name="arrow-up-right" class="icon icon--small" %}
     </a>
   </div>
 </section>
 
-<section class="stats" aria-label="Site statistics">
-  <div class="container stats__inner">
-    <div class="stat">
-      <strong>{{ site.data.maps | size }}</strong>
-      <span>{{ t.maps }}</span>
-    </div>
-    <div class="stat">
-      <strong>{{ site.data.datasets | size }}</strong>
-      <span>{{ t.datasets }}</span>
-    </div>
-    <div class="stat">
-      <strong>{{ site.projects | size }}</strong>
-      <span>{% if locale == 'fr' %}Applications{% else %}Web apps{% endif %}</span>
-    </div>
-    <div class="stat">
-      <strong>{{ site.posts | size }}</strong>
-      <span>{% if locale == 'fr' %}Articles{% else %}Posts{% endif %}</span>
-    </div>
-  </div>
-</section>
-
 <section class="home-intro">
-  <div class="container home-intro__grid" data-reveal>
-    <h2>{% if locale == 'fr' %}Je pars du territoire.{% else %}I start with the place.{% endif %}</h2>
-    <div>
-      <p>{% if locale == 'fr' %}Je travaille avec le terrain, l’accès aux services et l’intelligence territoriale. Je transforme les données en cartes, visualisations ou applications web explicites pour répondre à des questions géographiques précises.{% else %}I have expertise in working with terrain, accessibility and location intelligence. I turn data into meaningful maps, visualizations or web applications to help answer specific geography-related questions.{% endif %}</p>
-    </div>
+  <div class="container">
+    <p>{% if locale == 'fr' %}Depuis {{ experience_years }} ans, je collecte, analyse et prépare des données géospatiales pour des organisations travaillant dans la santé communautaire, la réponse humanitaire et le développement local.{% else %}I have spent {{ experience_years }} years collecting, analysing and preparing geospatial data for organisations working in community health, humanitarian response and local development.{% endif %}</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <div>
-        <h2>{{ t.curated_maps }}</h2>
+        <h2>{{ t.maps }}</h2>
       </div>
       <div class="section-head__aside">
         <a class="link-arrow" href="{{ gallery_url | relative_url }}">
           {% if locale == 'fr' %}Toutes les {{ site.data.maps | size }} cartes{% else %}All {{ site.data.maps | size }} maps{% endif %}
-          {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
     </div>
 
-    <div class="map-columns" data-reveal>
+    <div class="map-columns">
       {%- for map in featured_maps limit: 6 -%}
         {% include map-card.html map=map %}
       {%- endfor -%}
@@ -108,19 +86,18 @@ body_class: home
 
 <section class="home-projects">
   <div class="container">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <div>
-        <h2>{{ t.tools }}</h2>
+        <h2>{{ t.web_apps }}</h2>
       </div>
       <div class="section-head__aside">
-        <a class="link-arrow" href="{{ projects_url | relative_url }}" target="_blank" rel="noopener">
+        <a class="link-arrow" href="{{ projects_url | relative_url }}">
           {{ t.all_apps }}
-          {% include icon.html name="arrow-up-right" class="icon" %}
         </a>
       </div>
     </div>
 
-    <div class="project-grid" data-reveal>
+    <div class="project-grid">
       {%- if locale == 'fr' -%}{%- assign projects = site.projects_fr | sort: "order" -%}{%- else -%}{%- assign projects = site.projects | sort: "order" -%}{%- endif -%}
       {%- for project in projects -%}
         {% include project-card.html project=project %}
@@ -131,25 +108,23 @@ body_class: home
 
 <section class="home-writing">
   <div class="container">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <div>
-        <h2>{{ t.recent_posts }}</h2>
+        <h2>{{ t.posts }}</h2>
       </div>
       <div class="section-head__aside">
         <a class="link-arrow" href="{{ blog_url | relative_url }}">
           {{ t.all_posts }}
-          {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
     </div>
 
-    <ul class="post-rows" data-reveal>
+    <ul class="post-rows">
       {%- for post in site.posts limit: 3 -%}
         <li>
           <a class="post-row" href="{{ post.url | relative_url }}">
             <span class="post-row__date">{{ post.date | date: "%b %-d, %Y" }}</span>
             <span class="post-row__title">{{ post.title | escape }}</span>
-            {% include icon.html name="arrow-up-right" class="icon" %}
           </a>
         </li>
       {%- endfor -%}
@@ -157,37 +132,31 @@ body_class: home
   </div>
 </section>
 
-<section class="section section--tint home-datasets">
+<section class="section home-datasets">
   <div class="container">
-    <div class="section-head" data-reveal>
+    <div class="section-head">
       <div>
-        <h2>{{ t.free_datasets }}</h2>
-        <p class="home-datasets__summary">{% if locale == 'fr' %}Population, établissements scolaires, centrales électriques, routes, lacs et autres données. Chaque jeu est téléchargeable gratuitement; sa licence précise les conditions de réutilisation.{% else %}Population, schools, power plants, roads, lakes and more. Each dataset is free to download; its licence explains how you can reuse it.{% endif %}</p>
+        <h2>{{ t.datasets_heading }}</h2>
       </div>
       <div class="section-head__aside">
         <a class="link-arrow" href="{{ datasets_url | relative_url }}">
           {{ t.all_datasets }}
-          {% include icon.html name="arrow-right" class="icon" %}
         </a>
       </div>
     </div>
-    <div class="dataset-grid" data-reveal>
-      {%- for dataset in site.data.datasets limit: 4 -%}
-        {% include dataset-card.html dataset=dataset %}
-      {%- endfor -%}
-    </div>
+    {% include dataset-table.html %}
   </div>
 </section>
 
 <section class="contact">
-  <div class="container contact__grid" data-reveal>
+  <div class="container contact__grid">
     <div>
       <h2>{{ t.get_in_touch }}</h2>
     </div>
     <div class="contact__aside">
       <p>{% if locale == 'fr' %}Pour une carte, une aide SIG ou une petite application web, écrivez-moi.{% else %}For a map, GIS help or a small web tool, send me a message.{% endif %}</p>
       <a class="button button--accent" href="mailto:{{ site.email }}">
-        {{ t.email_me }}
+        {{ site.email }}
         {% include icon.html name="mail" class="icon" %}
       </a>
     </div>

@@ -1,0 +1,55 @@
+{%- assign locale = page.lang | default: site.lang | default: 'en' -%}
+{%- assign t = site.data.translations[locale] -%}
+{%- assign all_datasets = site.data.datasets -%}
+{%- assign first_dataset = all_datasets | where: "slug", "population-fokontany" -%}
+{%- assign second_dataset = all_datasets | where: "slug", "road-profiles" -%}
+{%- assign other_datasets = all_datasets | where_exp: "ds", "ds.slug != 'population-fokontany' and ds.slug != 'road-profiles'" -%}
+{%- assign datasets = first_dataset | concat: second_dataset | concat: other_datasets -%}
+<div class="table-scroll">
+  <table class="dataset-table">
+    <thead>
+      <tr>
+        <th scope="col">{{ t.name }}</th>
+        <th scope="col">{{ t.records }}</th>
+        <th scope="col">{{ t.geometry }}</th>
+        <th scope="col">{{ t.crs }}</th>
+        <th scope="col">{{ t.licence }}</th>
+        <th scope="col">{{ t.size }}</th>
+        <th scope="col" class="dataset-table__download">{{ t.download }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for ds in datasets -%}
+        {%- assign ds_title = ds.title -%}
+        {%- assign ds_geometry = ds.geometry_label -%}
+        {%- if locale == 'fr' -%}
+          {%- assign ds_title = ds.title_fr | default: ds.title -%}
+          {%- assign ds_geometry = ds.geometry_label_fr | default: ds.geometry_label -%}
+        {%- endif -%}
+        {%- assign detail_url = ds.slug | prepend: '/datasets/' | append: '/' -%}
+        {%- if locale == 'fr' -%}
+          {%- assign detail_url = ds.slug | prepend: '/fr/datasets/' | append: '/' -%}
+        {%- endif -%}
+        {%- if ds.primary_format == "Shapefile" -%}
+          {%- assign download_path = ds.zip_path -%}
+          {%- assign download_size = ds.zip_size -%}
+        {%- else -%}
+          {%- assign download_path = ds.primary_path -%}
+          {%- assign primary_file = ds.files | where: "path", ds.primary_path | first -%}
+          {%- assign download_size = primary_file.size | default: ds.zip_size -%}
+        {%- endif -%}
+        <tr>
+          <th scope="row"><a href="{{ detail_url | relative_url }}">{{ ds_title | escape }}</a></th>
+          <td class="numeric">{{ ds.records | default: "n/a" }}</td>
+          <td>{{ ds_geometry }}</td>
+          <td>{% if ds.crs_epsg %}EPSG:{{ ds.crs_epsg }}{% else %}n/a{% endif %}</td>
+          <td>{{ ds.license_short }}</td>
+          <td class="numeric">{{ download_size }}</td>
+          <td class="dataset-table__download">
+            <a href="{{ download_path | relative_url }}" download>{{ t.download_file | replace: "__FORMAT__", ds.primary_format }}</a>
+          </td>
+        </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

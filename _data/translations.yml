@@ -13,10 +13,11 @@ en:
   maps: Maps
   projects: Projects
   datasets: Datasets
+  datasets_heading: Datasets
   blog: Blog
   media: Media
   about: About
-  view_maps: View maps
+  view_maps: View all __N__ maps
   about_me: About me
   all_maps: All
   all_apps: All apps
@@ -26,11 +27,17 @@ en:
   curated_maps: Curated maps
   tools: Tools that solve problems
   free_datasets: Free to use datasets
+  posts: Posts
+  web_apps: Web apps
   get_in_touch: Get in touch
   email_me: Email me
-  case_study: Case study
+  case_study: Read case study
   open_app: Open app
   details: Details
+  name: Name
+  crs: CRS
+  size: Size
+  download_file: Download __FORMAT__
   search_datasets: Search datasets
   sort: Sort
   theme: Theme
@@ -70,7 +77,6 @@ en:
   latest: Latest
   read_post: Read the post
   subscribe: Subscribe via RSS
-  blog_language_note: These posts are currently available in English.
   dataset_could_not_be_found: This dataset could not be found.
 
 fr:
@@ -88,10 +94,11 @@ fr:
   maps: Cartes
   projects: Projets
   datasets: Datasets
+  datasets_heading: Jeux de données
   blog: Blog
   media: Médias
   about: À propos
-  view_maps: Voir les cartes
+  view_maps: Voir les __N__ cartes
   about_me: À propos
   all_maps: Toutes les cartes
   all_apps: Toutes les applications
@@ -101,11 +108,17 @@ fr:
   curated_maps: Cartes sélectionnées
   tools: Des outils qui résolvent des problèmes
   free_datasets: Datasets gratuits
+  posts: Articles
+  web_apps: Applications web
   get_in_touch: Contact
   email_me: M’écrire
-  case_study: Étude de cas
+  case_study: Lire l’étude de cas
   open_app: Ouvrir l’application
   details: Détails
+  name: Nom
+  crs: SCR
+  size: Taille
+  download_file: Télécharger le __FORMAT__
   search_datasets: Rechercher des datasets
   sort: Trier
   theme: Thème
@@ -145,5 +158,4 @@ fr:
   latest: Dernier
   read_post: Lire l’article
   subscribe: S’abonner au flux RSS
-  blog_language_note: Ces articles sont actuellement disponibles en anglais.
   dataset_could_not_be_found: Ce dataset est introuvable.

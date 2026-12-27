@@ -6,8 +6,6 @@
   {%- assign map_note = map.note_fr | default: map.note -%}
 {%- endif -%}
 {%- assign size = site.data.map_sizes[map.slug] -%}
-{%- assign first_category_slug = map.categories | first -%}
-{%- assign cat = site.data.map_categories | where: "slug", first_category_slug | first -%}
 {%- assign img_sizes = include.sizes | default: "(min-width: 1050px) 31vw, (min-width: 620px) 46vw, 92vw" -%}
 <figure class="map-card" id="{{ map.slug }}" data-map-item data-categories="{{ map.categories | join: ' ' }}">
   <a class="map-card__link"
@@ -29,18 +27,9 @@
              loading="{{ include.loading | default: 'lazy' }}"
              decoding="async"{% if include.priority %} fetchpriority="high"{% endif %}>
       </picture>
-      {%- if include.badge and cat -%}
-        <span class="map-card__badge">{{ cat.label }}</span>
-      {%- endif -%}
     </div>
     <figcaption class="map-card__caption">
       <span class="map-card__title">{{ map_title }}{% if map_note %} <span class="muted">· {{ map_note }}</span>{% endif %}</span>
-      <span class="map-card__meta">
-        {%- for category_slug in map.categories -%}
-          {%- assign category = site.data.map_categories | where: "slug", category_slug | first -%}
-          {% if locale == 'fr' %}{{ category.label_fr | default: category.label }}{% else %}{{ category.label }}{% endif %}{% unless forloop.last %} · {% endunless %}
-        {%- endfor -%}
-      </span>
     </figcaption>
   </a>
 </figure>

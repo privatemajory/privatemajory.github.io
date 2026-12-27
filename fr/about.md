@@ -11,6 +11,11 @@ experience_start_date: "2018-04-01"
 
 {%- assign experience_start_year = page.experience_start_date | date: "%Y" | plus: 0 -%}
 {%- assign experience_years = site.time | date: "%Y" | plus: 0 | minus: experience_start_year -%}
+{%- assign experience_start_month_day = page.experience_start_date | date: "%m%d" | plus: 0 -%}
+{%- assign current_month_day = site.time | date: "%m%d" | plus: 0 -%}
+{%- if current_month_day < experience_start_month_day -%}
+  {%- assign experience_years = experience_years | minus: 1 -%}
+{%- endif -%}
 
 <section class="about-intro">
   <figure class="about-portrait">
@@ -44,21 +49,4 @@ experience_start_date: "2018-04-01"
       <li>OpenStreetMap · Wikidata</li>
     </ul>
   </section>
-  <section class="about-block">
-    <h2>Autres liens</h2>
-    <ul>
-      {%- for link in site.data.social -%}
-        <li><a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="me noopener"{% endunless %}>{{ link.title }}</a></li>
-      {%- endfor -%}
-    </ul>
-  </section>
 </div>
-
-<section class="about-block about-work">
-  <h2>Sélection de travaux</h2>
-  <div class="about-work__links">
-    <a class="link-arrow" href="{{ '/fr/gallery/' | relative_url }}">Cartes{% include icon.html name="arrow-right" class="icon" %}</a>
-    <a class="link-arrow" href="{{ '/fr/projects/' | relative_url }}">Applications web{% include icon.html name="arrow-right" class="icon" %}</a>
-    <a class="link-arrow" href="{{ '/fr/datasets/' | relative_url }}">Données ouvertes{% include icon.html name="arrow-right" class="icon" %}</a>
-  </div>
-</section>

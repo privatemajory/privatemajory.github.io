@@ -6,34 +6,25 @@
       {%- assign brand_url = '/' -%}
       {%- if locale == 'fr' -%}{%- assign brand_url = '/fr/' -%}{%- endif -%}
       <a class="brand brand--footer" href="{{ brand_url | relative_url }}">
-        <span class="brand-mark" aria-hidden="true">D</span>
+        <img class="brand-mark" src="{{ '/assets/icons/brand-mark.svg' | relative_url }}" alt="" width="40" height="40">
         <span class="brand-text">
           <strong>Dolly Andriatsiferana</strong>
           <small>{% if locale == 'fr' %}Cartographie &amp; SIG{% else %}Cartography &amp; GIS{% endif %}</small>
         </span>
       </a>
-      <p class="footer-note">{% if locale == 'fr' %}Cartes, données et petites applications web réalisées avec des outils géospatiaux libres.{% else %}Maps, data and small web apps made with open-source geospatial tools.{% endif %}</p>
     </div>
 
-    <nav class="footer-nav" aria-label="Footer">
-      <p class="footer-label">{{ translations.explore }}</p>
-      <ul>
-        {%- for item in site.data.navigation -%}
-          {%- assign item_url = item.url -%}
-          {%- if locale == 'fr' -%}{%- assign item_url = item.url | prepend: '/fr' -%}{%- endif -%}
-          <li><a href="{{ item_url | relative_url }}">{% if locale == 'fr' %}{{ translations[item.translation_key] }}{% else %}{{ item.title }}{% endif %}</a></li>
-        {%- endfor -%}
-      </ul>
-    </nav>
-
     <div class="footer-social">
-      <p class="footer-label">{{ translations.elsewhere }}</p>
       <ul>
+        <li>
+          <a href="mailto:{{ site.email }}" aria-label="{{ translations.email_me }}" title="{{ translations.email_me }}">
+            {% include social-icon.html name="email" %}
+          </a>
+        </li>
         {%- for link in site.data.social -%}
           <li>
-            <a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="me noopener"{% endunless %}>
-              {{ link.title }}
-              {% include icon.html name="arrow-up-right" class="icon icon--small" %}
+            <a href="{{ link.url }}" target="_blank" rel="me noopener" aria-label="{{ link.title }}" title="{{ link.title }}">
+              {% include social-icon.html name=link.icon %}
             </a>
           </li>
         {%- endfor -%}
@@ -43,6 +34,6 @@
 
   <div class="container footer-bottom">
     <p>&copy; {{ 'now' | date: "%Y" }} Dolly Andriatsiferana</p>
-    <p>{{ translations.built_with }} <a href="https://jekyllrb.com/">Jekyll</a> and {{ translations.open_data }}.</p>
+    <p>Built with <a href="https://jekyllrb.com/">Jekyll</a></p>
   </div>
 </footer>

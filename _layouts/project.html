@@ -11,8 +11,6 @@ layout: default
       <p class="post-meta">
         <a href="{{ projects_url | relative_url }}">{{ t.projects_breadcrumb }}</a>
         <span class="sep"></span>
-        <span>{{ page.status }}</span>
-        <span class="sep"></span>
         <span>{{ page.year }}</span>
       </p>
       <h1>{{ page.title | escape }}</h1>
@@ -55,11 +53,9 @@ layout: default
           <div class="project-aside__links">
             <a class="button button--accent button--small" href="{{ page.app_url }}" target="_blank" rel="noopener">
               {{ t.open_app }}
-              {% include icon.html name="arrow-up-right" class="icon" %}
             </a>
-            <a class="button button--ghost button--small" href="{{ projects_url | relative_url }}" target="_blank" rel="noopener">
+            <a class="button button--ghost button--small" href="{{ projects_url | relative_url }}">
               {{ t.all_apps }}
-              {% include icon.html name="external" class="icon" %}
             </a>
           </div>
         </div>
