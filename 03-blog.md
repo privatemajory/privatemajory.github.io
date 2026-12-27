@@ -11,6 +11,7 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
 <div class="blog">
   {%- if site.posts.size > 0 -%}
     {%- assign latest = site.posts.first -%}
+    {%- assign latest_lang = latest.lang | default: "en" -%}
     {%- assign latest_words = latest.content | strip_html | number_of_words -%}
     {%- assign latest_reading = latest_words | divided_by: 200 | at_least: 1 -%}
     <a class="post-feature" href="{{ latest.url | relative_url }}">
@@ -33,6 +34,8 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
           <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%b %-d, %Y" }}</time>
           <span class="sep"></span>
           <span>{{ latest_reading }} min read</span>
+          <span class="sep"></span>
+          <span>{% if latest_lang == "fr" %}French{% else %}English{% endif %}</span>
         </span>
         <h2 class="post-feature__title">{{ latest.title | escape }}</h2>
         {%- if latest.description -%}
@@ -46,6 +49,7 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
 
     <ul class="post-list">
       {%- for post in site.posts offset: 1 -%}
+        {%- assign post_lang = post.lang | default: "en" -%}
         {%- assign words = post.content | strip_html | number_of_words -%}
         {%- assign reading = words | divided_by: 200 | at_least: 1 -%}
         {%- assign thumb = post.thumb | default: post.image -%}
@@ -68,6 +72,8 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
                 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
                 <span class="sep"></span>
                 <span>{{ reading }} min read</span>
+                <span class="sep"></span>
+                <span>{% if post_lang == "fr" %}French{% else %}English{% endif %}</span>
               </span>
               <h2 class="post-item__title">{{ post.title | escape }}</h2>
               {%- if post.description -%}

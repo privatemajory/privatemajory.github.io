@@ -77,7 +77,6 @@ en:
   latest: Latest
   read_post: Read the post
   subscribe: Subscribe via RSS
-  blog_language_note: These posts are currently available in English.
   dataset_could_not_be_found: This dataset could not be found.
 
 fr:
@@ -159,5 +158,4 @@ fr:
   latest: Dernier
   read_post: Lire l’article
   subscribe: S’abonner au flux RSS
-  blog_language_note: Ces articles sont actuellement disponibles en anglais.
   dataset_could_not_be_found: Ce dataset est introuvable.

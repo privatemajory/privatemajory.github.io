@@ -9,9 +9,9 @@ description: "Articles sur les flux de travail SIG et l’analyse géographique.
 ---
 
 {%- if site.posts.size > 0 -%}
-<p class="lede">{{ site.data.translations.fr.blog_language_note }}</p>
 <ul class="post-list">
   {%- for post in site.posts -%}
+    {%- assign post_lang = post.lang | default: "en" -%}
     {%- assign words = post.content | strip_html | number_of_words -%}
     {%- assign reading = words | divided_by: 200 | at_least: 1 -%}
     {%- assign thumb = post.thumb | default: post.image -%}
@@ -26,7 +26,9 @@ description: "Articles sur les flux de travail SIG et l’analyse géographique.
           <span class="post-meta">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
             <span class="sep"></span>
-            <span>{{ reading }} min · English</span>
+            <span>{{ reading }} min</span>
+            <span class="sep"></span>
+            <span>{% if post_lang == "fr" %}Français{% else %}English{% endif %}</span>
           </span>
           <h2 class="post-item__title">{{ post.title | escape }}</h2>
           {%- if post.description -%}<span class="post-item__excerpt">{{ post.description }}</span>{%- endif -%}
