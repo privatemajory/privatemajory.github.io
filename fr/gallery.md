@@ -4,6 +4,6 @@ title: Cartes
 permalink: /fr/gallery/
 lang: fr
 translation_key: gallery
-summary: "Expériences cartographiques et de visualisation de données."
+summary: "Visualisations cartographiques et expérimentations."
 description: "Cartes sélectionnées et expérimentations cartographiques de Dolly Andriatsiferana."
 ---

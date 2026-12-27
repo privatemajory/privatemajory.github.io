@@ -4,8 +4,8 @@ title: À propos
 permalink: /fr/about/
 lang: fr
 translation_key: about
-summary: "Géographe et spécialiste SIG basé à Madagascar."
-description: "Dolly Andriatsiferana est géographe et spécialiste SIG à Madagascar."
+summary: "Géographe spécialisé en SIG, basé à Madagascar."
+description: "Dolly Andriatsiferana est géographe spécialisé en SIG, basé à Madagascar."
 experience_start_date: "2018-04-01"
 ---
 
@@ -26,7 +26,7 @@ experience_start_date: "2018-04-01"
   </figure>
   <div class="about-intro__text">
     <p>Je suis géographe, spécialiste des SIG et des données ouvertes. Depuis {{ experience_years }} ans, je collecte, analyse et prépare des données géospatiales pour des organisations travaillant dans la santé communautaire, la réponse humanitaire et le développement local.</p>
-    <p>Mon travail concerne principalement Madagascar : son environnement physique, ses établissements humains et leurs interactions. J’accorde de l’importance aux cartes qui expliquent les données et répondent clairement à une question géographique.</p>
+    <p>Mes travaux portent principalement sur Madagascar : son environnement physique, ses établissements humains et leurs interactions. Je privilégie les cartes qui répondent clairement à une question géographique.</p>
   </div>
 </section>
 

@@ -93,7 +93,7 @@ fr:
   open_data: données ouvertes
   maps: Cartes
   projects: Projets
-  datasets: Datasets
+  datasets: Jeux de données
   datasets_heading: Jeux de données
   blog: Blog
   media: Médias
@@ -103,11 +103,11 @@ fr:
   all_maps: Toutes les cartes
   all_apps: Toutes les applications
   all_posts: Tous les articles
-  all_datasets: Parcourir tous les datasets
+  all_datasets: Parcourir tous les jeux de données
   recent_posts: Articles récents
   curated_maps: Cartes sélectionnées
   tools: Des outils qui résolvent des problèmes
-  free_datasets: Datasets gratuits
+  free_datasets: Jeux de données gratuits
   posts: Articles
   web_apps: Applications web
   get_in_touch: Contact
@@ -119,7 +119,7 @@ fr:
   crs: SCR
   size: Taille
   download_file: Télécharger le __FORMAT__
-  search_datasets: Rechercher des datasets
+  search_datasets: Rechercher des jeux de données
   sort: Trier
   theme: Thème
   format: Format
@@ -144,7 +144,7 @@ fr:
   copy_citation: Copier la citation
   copied: Copié
   all: Tout
-  no_datasets: Aucun dataset ne correspond à ces filtres
+  no_datasets: Aucun jeu de données ne correspond à ces filtres
   reset_filters: Réinitialiser les filtres
   no_maps: Aucune carte ne se trouve dans cette catégorie.
   min_read: min de lecture

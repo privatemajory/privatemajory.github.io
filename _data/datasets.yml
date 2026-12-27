@@ -151,7 +151,7 @@
     description: Nom de la centrale
   - name: Type
     type: ''
-    description: Type de la centrale (hydroélectrique ou thermale)
+    description: Type de la centrale (hydroélectrique ou thermoélectrique)
   - name: Pays
     type: ''
     description: Nom du pays
@@ -342,7 +342,7 @@
     description: Coordonnées Y d'un point représentant le lac
   - name: poly_wkt
     type: ''
-    description: Polygône représentant le lac sous format WKT
+    description: Polygone représentant le lac au format WKT
   preview:
     columns:
     - nom_complet
@@ -596,13 +596,13 @@
     description: nom du Fokontany
   - name: Population
     type: Number
-    description: nombre de population du Fokontany
+    description: Population du fokontany
   - name: Densite_pa
     type: Number
-    description: densité de populaiton du Fokontany en habitants par hectare
+    description: Densité de population du fokontany en habitants par hectare
   - name: Surface_km
     type: Number
-    description: surface du Fokontany en kilomètres carré
+    description: Superficie du fokontany en kilomètres carrés
   preview: null
   map_svg: null
 - slug: road-profiles

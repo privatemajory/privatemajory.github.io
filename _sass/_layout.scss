@@ -350,6 +350,11 @@ body[data-nav-open="true"] {
     width: 2.15rem;
     height: 2.15rem;
   }
+
+  .footer-social a {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
 }
 
 /* Footer */
@@ -383,8 +388,8 @@ body[data-nav-open="true"] {
 .footer-social a {
   display: grid;
   place-items: center;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.1rem;
+  height: 2.1rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   color: var(--ink-2);
@@ -398,8 +403,8 @@ body[data-nav-open="true"] {
 }
 
 .social-icon {
-  width: 1.05rem;
-  height: 1.05rem;
+  width: 1.15rem;
+  height: 1.15rem;
   flex: none;
 }
 

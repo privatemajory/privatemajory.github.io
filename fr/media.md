@@ -5,7 +5,7 @@ permalink: /fr/media/
 lang: fr
 translation_key: media
 summary: "Je ne fais pas que des cartes. Certaines idées aboutissent en musique."
-description: "Musiques de Dolly Andriatsiferana (Privatemajory)."
+description: "Musiques de Dolly Andriatsiferana (Privatemajory), publiées sous le nom Privatemajory."
 ---
 
 <div class="media-card">

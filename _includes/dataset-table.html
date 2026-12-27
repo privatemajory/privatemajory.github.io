@@ -41,12 +41,30 @@
         <tr>
           <th scope="row"><a href="{{ detail_url | relative_url }}">{{ ds_title | escape }}</a></th>
           <td class="numeric">{{ ds.records | default: "n/a" }}</td>
-          <td>{{ ds_geometry }}</td>
+          <td>
+            <span class="dataset-table__geometry">
+              {%- if ds.geometry == "polygon" -%}
+                {% include icon.html name="geometry-polygon" class="icon" %}
+              {%- elsif ds.geometry == "point" -%}
+                {% include icon.html name="geometry-point" class="icon" %}
+              {%- elsif ds.geometry == "line" -%}
+                {% include icon.html name="geometry-line" class="icon" %}
+              {%- else -%}
+                {% include icon.html name="geometry-none" class="icon" %}
+              {%- endif -%}
+              <span>{{ ds_geometry }}</span>
+            </span>
+          </td>
           <td>{% if ds.crs_epsg %}EPSG:{{ ds.crs_epsg }}{% else %}n/a{% endif %}</td>
           <td>{{ ds.license_short }}</td>
           <td class="numeric">{{ download_size }}</td>
           <td class="dataset-table__download">
-            <a href="{{ download_path | relative_url }}" download>{{ t.download_file | replace: "__FORMAT__", ds.primary_format }}</a>
+            <a class="button button--ghost button--small dataset-table__download-button"
+               href="{{ download_path | relative_url }}"
+               download>
+              {% include icon.html name="download" class="icon" %}
+              {{ t.download_file | replace: "__FORMAT__", ds.primary_format }}
+            </a>
           </td>
         </tr>
       {%- endfor -%}

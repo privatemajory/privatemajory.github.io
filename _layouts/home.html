@@ -29,7 +29,7 @@ body_class: home
       <span>Dolly</span>
       <span>Andriatsiferana</span>
     </h1>
-    <p class="hero__intro">{% if locale == 'fr' %}J’utilise les données géographiques pour réaliser des cartes et petites applications web, principalement sur Madagascar.{% else %}I use geographic data to make maps and small web apps, mostly about Madagascar.{% endif %}</p>
+    <p class="hero__intro">{% if locale == 'fr' %}Je travaille avec les données géographiques pour réaliser des cartes et des applications web, principalement sur Madagascar.{% else %}I work with geographic data to make maps and small web apps, with Madagascar as a main focus.{% endif %}</p>
     <div class="hero__actions">
       <a class="button button--accent" href="{{ gallery_url | relative_url }}">
         {{ t.view_maps | replace: "__N__", site.data.maps.size }}
