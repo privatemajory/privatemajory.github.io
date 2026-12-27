@@ -27,7 +27,21 @@ layout: default
       <ul class="dataset-facts">
         <li><strong>{{ ds.primary_format }}</strong> <span>{{ t.format }}</span></li>
         <li><strong>{{ ds.records | default: "n/a" }}</strong> <span>{{ t.records }}</span></li>
-        <li><strong>{{ ds_geometry }}</strong> <span>{{ t.geometry }}</span></li>
+        <li class="dataset-facts__geometry">
+          <strong>
+            {%- if ds.geometry == "polygon" -%}
+              {% include icon.html name="geometry-polygon" class="icon" %}
+            {%- elsif ds.geometry == "point" -%}
+              {% include icon.html name="geometry-point" class="icon" %}
+            {%- elsif ds.geometry == "line" -%}
+              {% include icon.html name="geometry-line" class="icon" %}
+            {%- else -%}
+              {% include icon.html name="geometry-none" class="icon" %}
+            {%- endif -%}
+            <span>{{ ds_geometry }}</span>
+          </strong>
+          <span>{{ t.geometry }}</span>
+        </li>
         <li><strong>{{ ds.date }}</strong> <span>{{ t.first_published }}</span></li>
         <li><strong>{{ ds.license_short }}</strong> <span>{{ t.licence }}</span></li>
       </ul>
@@ -57,9 +71,9 @@ layout: default
           </div>
           <p class="dataset-block__note">
             {%- if ds.geometry == "point" -%}
-              Every recorded location, plotted from the coordinates in the file.
+              {% if locale == 'fr' %}Chaque lieu enregistré est représenté à partir des coordonnées du fichier.{% else %}Every recorded location, plotted from the coordinates in the file.{% endif %}
             {%- else -%}
-              Features larger than roughly 9&nbsp;km² are drawn as outlines; smaller ones as points.
+              {% if locale == 'fr' %}Les entités dépassant environ 9&nbsp;km² sont représentées sous forme de polygones; les autres sous forme de points.{% else %}Features larger than roughly 9&nbsp;km² are drawn as outlines; smaller ones as points.{% endif %}
             {%- endif -%}
           </p>
         </section>
@@ -67,8 +81,11 @@ layout: default
         <section class="dataset-block">
           <h2>{{ t.coverage }}</h2>
           <p class="dataset-block__note">
-            Bounding box {{ ds.bounds[0] }}, {{ ds.bounds[1] }} to {{ ds.bounds[2] }}, {{ ds.bounds[3] }} (WGS 84),
-            covering the whole country. {{ ds.records }} polygons in total.
+            {% if locale == 'fr' %}
+              Emprise {{ ds.bounds[0] }}, {{ ds.bounds[1] }} à {{ ds.bounds[2] }}, {{ ds.bounds[3] }} (WGS 84), couvrant tout le pays. {{ ds.records }} polygones au total.
+            {% else %}
+              Bounding box {{ ds.bounds[0] }}, {{ ds.bounds[1] }} to {{ ds.bounds[2] }}, {{ ds.bounds[3] }} (WGS 84), covering the whole country. {{ ds.records }} polygons in total.
+            {% endif %}
           </p>
         </section>
       {%- endif -%}
@@ -76,7 +93,7 @@ layout: default
       {%- if ds.preview -%}
         <section class="dataset-block">
           <h2>{{ t.preview }}</h2>
-          <p class="dataset-block__note">The first {{ ds.preview.rows.size }} rows of <code>{{ ds.files.first.name }}</code>.</p>
+          <p class="dataset-block__note">{% if locale == 'fr' %}Les {{ ds.preview.rows.size }} premières lignes de <code>{{ ds.files.first.name }}</code>.{% else %}The first {{ ds.preview.rows.size }} rows of <code>{{ ds.files.first.name }}</code>.{% endif %}</p>
           <div class="table-scroll">
             <table class="data-preview">
               <thead>
@@ -127,7 +144,7 @@ layout: default
       {%- if ds.original_description -%}
         <section class="dataset-block">
           <h2>{{ t.original_description }}</h2>
-          <p class="dataset-block__note">Recorded in <code>metadata.txt</code> inside the archive, in {% if ds.language_label == "French" %}French{% else %}{{ ds.language_label }}{% endif %}.</p>
+          <p class="dataset-block__note">{% if locale == 'fr' %}Cette description est enregistrée dans <code>metadata.txt</code> au sein de l’archive, en {% if ds.language_label == "French" %}français{% else %}{{ ds.language_label }}{% endif %}.{% else %}Recorded in <code>metadata.txt</code> inside the archive, in {% if ds.language_label == "French" %}French{% else %}{{ ds.language_label }}{% endif %}.{% endif %}</p>
           <blockquote class="dataset-quote" lang="{{ ds.language | slice: 0, 2 | downcase }}">
             <p>{{ ds.original_description | escape }}</p>
             {%- if ds.original_title -%}
@@ -174,9 +191,9 @@ layout: default
         <h2>{{ t.about_data }}</h2>
         <dl class="meta-list">
           <dt>{{ t.author }}</dt>
-          <dd>{{ ds.author | default: "Not stated" }}</dd>
+          <dd>{% if ds.author %}{{ ds.author }}{% elsif locale == 'fr' %}Non renseigné{% else %}Not stated{% endif %}</dd>
           <dt>{{ t.first_published }}</dt>
-          <dd>{{ ds.date | default: "Not stated" }}</dd>
+          <dd>{% if ds.date %}{{ ds.date }}{% elsif locale == 'fr' %}Non renseignée{% else %}Not stated{% endif %}</dd>
           <dt>{{ t.language }}</dt>
           <dd>{{ ds.language_label }}</dd>
           <dt>{{ t.coordinate_system }}</dt>
@@ -184,7 +201,7 @@ layout: default
             {%- if ds.crs -%}
               {{ ds.crs }}{% if ds.crs_epsg %} <span class="meta-list__tag">EPSG:{{ ds.crs_epsg }}</span>{% endif %}
             {%- else -%}
-              Not specified
+              {% if locale == 'fr' %}Non renseigné{% else %}Not specified{% endif %}
             {%- endif -%}
           </dd>
           {%- if ds.source -%}
@@ -206,7 +223,7 @@ layout: default
 
       <section class="dataset-aside">
         <h2>{{ t.cite }}</h2>
-        {%- capture citation -%}{{ ds.author }} ({{ ds.date | date: "%Y" }}). {{ ds.title }} [data set]. {{ ds.license_short }}. {{ site.url }}{{ ds.zip_path }}{%- endcapture -%}
+        {%- capture citation -%}{{ ds.author }} ({{ ds.date | date: "%Y" }}). {% if locale == 'fr' %}{{ ds.title_fr | default: ds.title }} [jeu de données]{% else %}{{ ds.title }} [data set]{% endif %}. {{ ds.license_short }}. {{ site.url }}{{ ds.zip_path }}{%- endcapture -%}
         <div class="citation">
           <p id="citation-text">{{ citation }}</p>
           <button class="button button--ghost button--small" type="button" data-copy="{{ citation | escape }}">
@@ -222,7 +239,7 @@ layout: default
     {%- assign datasets_url = '/datasets/' -%}{%- if locale == 'fr' -%}{%- assign datasets_url = '/fr/datasets/' -%}{%- endif -%}
     <a class="link-arrow" href="{{ datasets_url | relative_url }}">
       {% include icon.html name="arrow-left" class="icon" %}
-      {% if locale == 'fr' %}Tous les datasets{% else %}All datasets{% endif %}
+      {% if locale == 'fr' %}Tous les jeux de données{% else %}All datasets{% endif %}
     </a>
   </div>
 </article>

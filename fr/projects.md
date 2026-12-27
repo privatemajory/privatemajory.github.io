@@ -4,8 +4,8 @@ title: Projets
 permalink: /fr/projects/
 lang: fr
 translation_key: projects
-summary: "Petits outils SIG conçus pour le contexte malgache."
-description: "Outils de cartographie web réalisés par Dolly Andriatsiferana."
+summary: "Outils SIG adaptés aux réalités malgaches."
+description: "Applications de cartographie web réalisées par Dolly Andriatsiferana."
 ---
 
 <div class="project-grid">

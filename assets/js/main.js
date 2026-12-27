@@ -7,6 +7,54 @@
   var navToggle = document.querySelector("[data-nav-toggle]");
   var navDialog = document.getElementById("mobile-nav");
   var navClose = document.querySelector("[data-nav-close]");
+  var languageSwitches = document.querySelectorAll(".language-switch");
+
+  function savedLanguage() {
+    try {
+      var language = localStorage.getItem("site-language");
+      return language === "en" || language === "fr" ? language : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function saveLanguage(language) {
+    if (language !== "en" && language !== "fr") return;
+    try {
+      localStorage.setItem("site-language", language);
+    } catch (error) {
+      /* Storage can be unavailable; the language link still works. */
+    }
+  }
+
+  languageSwitches.forEach(function (link) {
+    link.addEventListener("click", function () {
+      saveLanguage(link.getAttribute("hreflang"));
+    });
+  });
+
+  var preference = savedLanguage();
+  if (!preference) {
+    var browserLanguages = navigator.languages || [navigator.language || ""];
+    preference = "en";
+    for (var languageIndex = 0; languageIndex < browserLanguages.length; languageIndex += 1) {
+      var languageCode = browserLanguages[languageIndex].split("-")[0].toLowerCase();
+      if (languageCode === "fr" || languageCode === "en") {
+        preference = languageCode;
+        break;
+      }
+    }
+    saveLanguage(preference);
+  }
+
+  var currentLanguage = document.documentElement.lang.split("-")[0].toLowerCase();
+  var languageAlternate = document.querySelector('link[rel="alternate"][hreflang="' + preference + '"]');
+  if (currentLanguage !== preference && languageAlternate) {
+    var targetUrl = new URL(languageAlternate.href);
+    targetUrl.search = window.location.search;
+    targetUrl.hash = window.location.hash;
+    window.location.replace(targetUrl.href);
+  }
 
   function themeSaved() {
     try {

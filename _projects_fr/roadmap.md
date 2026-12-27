@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-summary: Appli web de planification de voyages sur route à Madagascar.
+summary: Application web de planification d’itinéraires routiers à Madagascar.
 status: Application web
 year: "2024"
 image_slug: roadmap
@@ -13,9 +13,9 @@ order: 2
 permalink: /fr/projects/roadmap/
 ---
 
-L’application estime un itinéraire routier entre villes et villages de Madagascar en tenant compte de l’état des routes et du temps de trajet.
+L’application estime un itinéraire routier entre villes et villages malgaches en tenant compte de l’état des routes et du temps de trajet.
 
-Elle calcule le trajet pratique le plus rapide à partir du réseau routier, des vitesses estimées, de la saison, du véhicule et des conditions de circulation. La carte affiche l’itinéraire, les points d’intérêt voisins et le profil topographique du parcours.
+Elle calcule l’itinéraire praticable le plus rapide à partir du réseau routier, des vitesses estimées, de la saison, du véhicule et des conditions de circulation. La carte affiche l’itinéraire, les points d’intérêt voisins et le profil topographique du parcours.
 
 ## Fonctionnalités
 

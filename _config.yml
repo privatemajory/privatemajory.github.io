@@ -65,6 +65,7 @@ defaults:
     values:
       layout: project
       lang: en
+      translation_key: projects
   - scope:
       path: ""
       type: projects_fr
@@ -78,6 +79,7 @@ defaults:
     values:
       layout: dataset
       lang: en
+      translation_key: datasets
   - scope:
       path: ""
       type: datasets_fr

@@ -17,7 +17,7 @@ image:
 thumb: /assets/images/blog/osm-mapping-square-320.webp
 ---
 
-Cet article cerne des consignes et des exemples spécifiques pour aider ceux qui cartographient à distance dans le cadre de l'activité de cartographie d'Operation Fistula à Madagascar. Il couvre les éléments cartographiques suivants: les bâtiments, les voies de communication et l'hydrographie. Il est assumé que l'éditeur OpenStreetMap utilisé est JOSM.
+Cet article rassemble des consignes et des exemples destinés aux personnes qui cartographient à distance pour Operation Fistula à Madagascar. Il porte sur les bâtiments, les voies de communication et l’hydrographie dans OpenStreetMap. Les exemples supposent que JOSM est utilisé.
 
 Les illustrations, s'ils ne sont pas de mon propre travail, sont de Wikimedia Commons.
 
@@ -27,13 +27,13 @@ Plusieurs imageries sont disponibles pour fond, mais les plus utilisées pour Ma
 
 <img src="/img/bing_v_maxar.png" alt="Comparaison de l'imagerie Bing (? gauche) et de l'imagerie Maxar (? droite) sur un m?me secteur" />
 
-La plus grande difficulté dans l'utilisation des imageries est la gestion de leur géoréférencement. Les règles générales d'OpenStreetMap s'appliquent: utiliser des tracés GPS pour bien aligner l'imagerie, aligner avec les données existantes [^1]. Il est également fréquent de devoir réaligner certaines imageries quand on change de lieu car celles-ci ne se superposent pas à l'imagerie de référence ou aux données existantes.
+La plus grande difficulté dans l’utilisation des images est la gestion de leur géoréférencement. Les règles générales d’OpenStreetMap s’appliquent : utiliser des tracés GPS pour bien aligner l’image et l’ajuster aux données existantes [^1]. Il faut souvent réaligner certaines images en passant d’un secteur à l’autre, car elles ne coïncident pas toujours avec l’image de référence ou les données existantes.
 
-Au cours de la cartographie, il est pratique de basculer fréquemment entre diverses imageries pour mieux identifier les éléments à cartographier. Par exemple, si les contours d'un bâtiment ne sont pas du tout clairs dans l'imagerie Maxar, essayer de basculer vers Bing ou d'autres imageries. Dans JOSM, le raccourci par défaut pour rapidement basculer entre les imageries est la touche "~". Ce raccourci peut être modifié dans les paramètres.
+Pendant la cartographie, il est utile de changer fréquemment d’image pour mieux identifier les éléments à relever. Par exemple, si les contours d’un bâtiment sont peu visibles dans l’image Maxar, passez à Bing ou à une autre source. Dans JOSM, la touche « ~ » permet de changer rapidement d’image. Ce raccourci peut être modifié dans les paramètres.
 
 ## Cartographier les bâtiments
 
-L'ajout des bâtiments prend la majeure partie du temps dans une tache de cartographie. En dehors des agglomérations, ça prend beaucoup de temps d'identifier chaque petit bâtiment éparpillé. Dans les agglomérations où le bâti est dense, il faut beaucoup d'effort pour identifier et dessiner chacun des bâtiments collés entre eux.
+L’ajout des bâtiments représente une part importante du temps de cartographie. Hors des agglomérations, identifier chaque petit bâtiment dispersé prend beaucoup de temps. Dans les agglomérations où le bâti est dense, il faut du soin pour distinguer et dessiner chaque bâtiment joint à un autre.
 
 Diverses techniques pour dessiner correctement les bâtiments sont développées [ici](https://wiki.openstreetmap.org/wiki/Roof_modelling).
 
