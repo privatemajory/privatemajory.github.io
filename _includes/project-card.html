@@ -17,27 +17,17 @@
     </picture>
   </a>
   <div class="project-card__body">
-    <div class="project-card__top">
-      <span class="chip chip--accent">{{ project.status }}</span>
-      <span class="muted">{{ project.year }}</span>
-    </div>
+    <span class="muted project-card__year">{{ project.year }}</span>
     <h{{ level }} class="project-card__title">
       <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
     </h{{ level }}>
     <p class="project-card__desc">{{ project.summary }}</p>
-    <ul class="tag-list" aria-label="Technologies">
-      {%- for tech in project.stack -%}
-        <li><span class="tag">{{ tech }}</span></li>
-      {%- endfor -%}
-    </ul>
     <div class="project-card__actions">
       <a class="button button--accent button--small" href="{{ project.app_url }}" target="_blank" rel="noopener">
         {{ t.open_app }}
-        {% include icon.html name="arrow-up-right" class="icon" %}
       </a>
       <a class="button button--ghost button--small" href="{{ project.url | relative_url }}">
         {{ t.case_study }}
-        {% include icon.html name="arrow-right" class="icon" %}
       </a>
     </div>
   </div>

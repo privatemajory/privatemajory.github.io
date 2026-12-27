@@ -133,32 +133,6 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Scroll reveal */
-
-  var revealItems = document.querySelectorAll("[data-reveal]");
-  if (revealItems.length) {
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      var revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-      );
-      revealItems.forEach(function (item) {
-        revealObserver.observe(item);
-      });
-    } else {
-      revealItems.forEach(function (item) {
-        item.classList.add("is-visible");
-      });
-    }
-  }
-
   /* Table of contents */
 
   var toc = document.querySelector("[data-toc]");
@@ -202,4 +176,25 @@
       toc.hidden = true;
     }
   }
+
+  /* Copy-to-clipboard for citation blocks on dataset pages */
+
+  var isFrench = document.documentElement.lang === "fr";
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var original = button.textContent.trim();
+    button.addEventListener("click", function () {
+      var value = button.getAttribute("data-copy") || "";
+      var done = function () {
+        button.textContent = isFrench ? "Copié" : "Copied";
+        window.setTimeout(function () {
+          button.textContent = original;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, done);
+      } else {
+        done();
+      }
+    });
+  });
 })();

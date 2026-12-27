@@ -1,6 +1,6 @@
 ---
 title: Itinéraire à moindre coût
-summary: Application estimant les itinéraires piétons en milieu rural malgache à partir du relief et de la rugosité du terrain.
+summary: Itinéraires les plus rapides à pied ou en moto entre villages du Madagascar rural.
 status: Application web
 year: "2026"
 image_slug: lcpath
@@ -13,23 +13,21 @@ order: 1
 permalink: /fr/projects/lcpath/
 ---
 
-L’application estime un itinéraire piéton entre deux points en milieu rural malgache en tenant compte du terrain.
-
-Plutôt que de considérer chaque kilomètre de la même manière, elle utilise l’altitude et la rugosité du sol pour estimer un trajet à moindre coût. La carte affiche l’itinéraire et un profil présente sa distance et son altitude.
+L’application estime l’itinéraire le plus rapide entre deux villages du Madagascar rural, en tenant compte de la pente et de la rugosité du sol.
 
 ## Fonctionnalités
 
-- Choisir les points de départ et d’arrivée directement sur la carte.
-- Estimer l’itinéraire piéton le plus rapide selon le terrain.
-- Lire la distance et le profil altimétrique du trajet choisi.
-- Comparer les changements d’itinéraire lorsque les points sont déplacés.
+- Choisir un point de départ et une destination par district, commune et village.
+- Basculer entre la saison sèche et la saison des pluies.
+- Marcher, ou combiner marche et moto, avec des vitesses ajustables.
+- Voir la distance, le temps de trajet, chaque étape et les traversées d’eau.
+- Lire les profils d’altitude, de pente et de vitesse.
+- Dessiner des isochrones, traiter des trajets en lot et télécharger les résultats.
+
+## Un trajet
+
+Maromandia (commune d’Ankarimbelo) à Ifanirea, district d’Ikongo, saison sèche : 30,2 km en 3 h 54. Soit 5,4 km à pied et 24,8 km en moto, avec 8 traversées d’eau.
 
 ## Fonctionnement
 
-Le trajet est calculé sur un modèle de terrain tenant compte de la pente et de la rugosité du sol. Leaflet affiche la carte, une application Flask calcule le trajet et Chart.js trace le profil.
-
-L’application est conçue pour Madagascar rural, où les fortes pentes et les sols irréguliers influencent le temps de déplacement.
-
-## Essayer
-
-Ouvrir l’application sur [apps.privatemajory.top/lcpath](https://apps.privatemajory.top/lcpath).
+Le trajet est calculé sur un modèle de terrain qui tient compte de la pente et de la rugosité du sol. Une application Flask calcule l’itinéraire, Leaflet affiche la carte et Chart.js trace les profils.

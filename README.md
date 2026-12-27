@@ -92,10 +92,10 @@ would need a GIS stack, but nothing at build time does.
 
 ```
 _layouts/        default, home, page, post, project, gallery, dataset
-_includes/       head, header, footer, nav-dialog, icon, map-card, project-card, dataset-card, lightbox
+_includes/       head, header, footer, nav-dialog, icon, brand-mark.svg, map-card, project-card, dataset-table, lightbox
 _sass/           _fonts, _tokens, _base, _layout, _components, _pages
 assets/css/      main.scss (entry point)
-assets/js/       main.js (nav, theme, reveal, TOC), gallery.js (filters, lightbox), datasets.js (catalog)
+assets/js/       main.js (nav, theme, TOC, copy citation), gallery.js (filters, lightbox)
 scripts/         build_images.py, build_datasets.py, check_links.py
 docs/            datasets.md (how to add a dataset)
 ```

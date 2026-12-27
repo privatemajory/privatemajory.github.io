@@ -31,7 +31,6 @@ description: "Articles sur les flux de travail SIG et l’analyse géographique.
           <h2 class="post-item__title">{{ post.title | escape }}</h2>
           {%- if post.description -%}<span class="post-item__excerpt">{{ post.description }}</span>{%- endif -%}
         </div>
-        {% include icon.html name="arrow-up-right" class="icon" %}
       </a>
     </li>
   {%- endfor -%}

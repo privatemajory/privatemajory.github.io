@@ -40,7 +40,6 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
         {%- endif -%}
         <span class="link-arrow">
           Read the post
-          {% include icon.html name="arrow-right" class="icon" %}
         </span>
       </div>
     </a>
@@ -75,7 +74,6 @@ description: "Notes on GIS workflows, OpenStreetMap mapping and terrain analysis
                 <span class="post-item__excerpt">{{ post.description }}</span>
               {%- endif -%}
             </div>
-            {% include icon.html name="arrow-up-right" class="icon" %}
           </a>
         </li>
       {%- endfor -%}

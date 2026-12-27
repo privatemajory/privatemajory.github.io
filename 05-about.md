@@ -32,7 +32,7 @@ experience_start_date: "2018-04-01"
 
   <div class="about-intro__text">
     <p>I am a geographer, GIS and open data specialist. I have spent {{ experience_years }} {% if experience_years == 1 %}year{% else %}years{% endif %} collecting, analysing and preparing geospatial data for organisations working in community health, humanitarian response and local development.</p>
-    <p>Most of my work is about Madagascar: its physical environment, its human settlements, and how both interact. I care about maps that explain something out of the data, working out what question it can actually answer.</p>
+    <p>Most of my work is about Madagascar: its physical environment, its human settlements, and how both interact. Before making a map, I work out which question the data can answer.</p>
   </div>
 </section>
 
@@ -56,24 +56,4 @@ experience_start_date: "2018-04-01"
       <li>OpenStreetMap · Wikidata</li>
     </ul>
   </section>
-
-  <section class="about-block">
-    <h2>Elsewhere</h2>
-    <ul>
-      {%- for link in site.data.social -%}
-        <li>
-          <a href="{{ link.url }}"{% unless link.url contains 'mailto:' %} target="_blank" rel="me noopener"{% endunless %}>{{ link.title }}</a>
-        </li>
-      {%- endfor -%}
-    </ul>
-  </section>
 </div>
-
-<section class="about-block about-work">
-  <h2>Selected work</h2>
-  <div class="about-work__links">
-    <a class="link-arrow" href="{{ '/gallery/' | relative_url }}">Maps{% include icon.html name="arrow-right" class="icon" %}</a>
-    <a class="link-arrow" href="{{ '/projects/' | relative_url }}">Web applications{% include icon.html name="arrow-right" class="icon" %}</a>
-    <a class="link-arrow" href="{{ '/datasets/' | relative_url }}">Open datasets{% include icon.html name="arrow-right" class="icon" %}</a>
-  </div>
-</section>
